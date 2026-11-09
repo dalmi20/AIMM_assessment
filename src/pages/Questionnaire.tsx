@@ -30,6 +30,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { generatePDF } from '@/lib/pdfExport';
+import { companyLabel } from '@/lib/utils';
 import { uploadJsonToDrive } from '@/lib/googleDrive';
 
 export default function Questionnaire() {
@@ -193,10 +194,10 @@ export default function Questionnaire() {
     (a) => a.dimension === currentDimensionName
   ).length;
 
-  const partnerCompany = userInfo.company === 'Prodeval' ? 'AVENTECH' : 'PRODEVAL';
-  const userCompany = userInfo.company?.toUpperCase() || '';
+  const partnerCompany = userInfo.company === 'Company A' ? 'Company B' : 'Company A';
+  const userCompany = companyLabel(userInfo.company);
   const resolveQuestion = (text: string) =>
-    text.replace('{PARTNER}', partnerCompany).replace('{COMPANY}', userCompany);
+    text.replace(/\{PARTNER\}/g, partnerCompany).replace(/\{COMPANY\}/g, userCompany);
 
   // Show questionnaire
   return (
@@ -250,7 +251,7 @@ export default function Questionnaire() {
                   {userInfo.firstName} {userInfo.lastName}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {userInfo.company}
+                  {companyLabel(userInfo.company)}
                 </p>
                 <Separator />
                 <p className="text-xs font-semibold text-primary uppercase">

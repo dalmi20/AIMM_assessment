@@ -90,7 +90,7 @@
   {
     "dimension": "Marché/technologie",
     "indicator": "Fréquence de veille partagée",
-    "question": "(AVENTECH/PRODEVAL) échangent-ils régulièrement sur le marché de biogaz ou/et la technologie associée?",
+    "question": "Company A / Company B échangent-ils régulièrement sur le marché de biogaz ou/et la technologie associée?",
     "options": [
       "Jamais",
       "Annuellement",
@@ -105,7 +105,7 @@
   {
     "dimension": "Marché/technologie",
     "indicator": "% décisions marché/tech avec participation du partenaire",
-    "question": "(AVENTECH/PRODEVAL) participe-t-il dans la procédure de prise de décisions stratégiques concernant le marché de biogaz ou la technologie associée ?",
+    "question": "Company A / Company B participe-t-il dans la procédure de prise de décisions stratégiques concernant le marché de biogaz ou la technologie associée ?",
     "options": [
       "Pas du tout",
       "Occasionnellement",

@@ -22,7 +22,7 @@ export interface Answer {
 }
 
 export interface UserInfo {
-  company: 'Prodeval' | 'Aventech' | null;
+  company: 'Company A' | 'Company B' | null;
   firstName: string;
   lastName: string;
   jobTitle: string;

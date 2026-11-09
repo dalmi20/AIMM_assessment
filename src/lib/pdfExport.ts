@@ -2,6 +2,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import type { Answer, UserInfo } from '@/hooks/useQuestionnaire';
 import { translate } from '@/lib/i18n';
+import { companyLabel } from '@/lib/utils';
 import type { Language, TranslationKey, TranslationVars } from '@/lib/i18n';
 import { localizeAnswer, localizeRole } from '@/lib/localize';
 
@@ -53,7 +54,7 @@ export function generatePDF(data: ExportData, lang: Language = 'fr'): void {
   doc.setFont('helvetica', 'normal');
 
   const infoData = [
-    [t('form.company'), data.userInfo.company || 'N/A'],
+    [t('form.company'), companyLabel(data.userInfo.company) || 'N/A'],
     [t('form.firstName'), data.userInfo.firstName || 'N/A'],
     [t('form.lastName'), data.userInfo.lastName || 'N/A'],
     [t('pdf.role'), data.role ? localizeRole(data.role, lang) : 'N/A'],
@@ -237,7 +238,7 @@ export function generatePDFBase64(data: ExportData): string {
     startY: yPosition,
     head: [['Champ', 'Valeur']],
     body: [
-      ['Entreprise', data.userInfo.company || 'N/A'],
+      ['Entreprise', companyLabel(data.userInfo.company) || 'N/A'],
       ['Prénom', data.userInfo.firstName || 'N/A'],
       ['Nom', data.userInfo.lastName || 'N/A'],
       ['Rôle', data.role || 'N/A'],

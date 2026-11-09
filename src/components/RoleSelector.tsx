@@ -9,6 +9,7 @@ import type { UserInfo } from '@/hooks/useQuestionnaire';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/lib/i18n';
 import { localizeJobTitle } from '@/lib/localize';
+import { companyLabel } from '@/lib/utils';
 
 interface RoleSelectorProps {
   roles: string[];
@@ -19,27 +20,27 @@ interface RoleSelectorProps {
   onConfirm: () => void;
 }
 
-type JobTitle = { title: string; company: 'Prodeval' | 'Aventech'; role: 'strategique' | 'operationnel' };
+type JobTitle = { title: string; company: 'Company A' | 'Company B'; role: 'strategique' | 'operationnel' };
 
 // Liste des postes par entreprise avec type de rôle
 const INITIAL_jobTitles: JobTitle[] = [
-  { title: "Chargé d'affaire", company: 'Prodeval', role: 'operationnel' },
-  { title: "Chargé d'affaire (binôme)", company: 'Aventech', role: 'operationnel' },
-  { title: 'Chef de projet', company: 'Aventech', role: 'strategique' },
-  { title: 'Chef de projet', company: 'Prodeval', role: 'strategique' },
-  { title: 'Contrôleur FAT Élec', company: 'Prodeval', role: 'operationnel' },
-  { title: 'Contrôleur FAT Méca', company: 'Prodeval', role: 'operationnel' },
-  { title: 'Contrôleur Méca', company: 'Aventech', role: 'operationnel' },
-  { title: 'Approvisionneur', company: 'Prodeval', role: 'operationnel' },
-  { title: "Responsable d'achat", company: 'Prodeval', role: 'strategique' },
-  { title: "Responsable d'achat", company: 'Aventech', role: 'strategique' },
-  { title: 'Planificateur', company: 'Prodeval', role: 'operationnel' },
-  { title: 'Responsable de contrôle opérationnel', company: 'Aventech', role: 'strategique' },
-  { title: 'Responsable de contrôle opérationnel', company: 'Prodeval', role: 'strategique' },
-  { title: 'Responsable Moyens & Outillages - Qualité & Sécurité', company: 'Aventech', role: 'strategique' },
-  { title: "Assistant de chargé d'affaire (binôme côté production)", company: 'Aventech', role: 'operationnel' },
-  { title: 'Agent de logistique', company: 'Aventech', role: 'operationnel' },
-  { title: 'Assistant de responsable production (ARP)', company: 'Aventech', role: 'operationnel' },
+  { title: "Chargé d'affaire", company: 'Company A', role: 'operationnel' },
+  { title: "Chargé d'affaire (binôme)", company: 'Company B', role: 'operationnel' },
+  { title: 'Chef de projet', company: 'Company B', role: 'strategique' },
+  { title: 'Chef de projet', company: 'Company A', role: 'strategique' },
+  { title: 'Contrôleur FAT Élec', company: 'Company A', role: 'operationnel' },
+  { title: 'Contrôleur FAT Méca', company: 'Company A', role: 'operationnel' },
+  { title: 'Contrôleur Méca', company: 'Company B', role: 'operationnel' },
+  { title: 'Approvisionneur', company: 'Company A', role: 'operationnel' },
+  { title: "Responsable d'achat", company: 'Company A', role: 'strategique' },
+  { title: "Responsable d'achat", company: 'Company B', role: 'strategique' },
+  { title: 'Planificateur', company: 'Company A', role: 'operationnel' },
+  { title: 'Responsable de contrôle opérationnel', company: 'Company B', role: 'strategique' },
+  { title: 'Responsable de contrôle opérationnel', company: 'Company A', role: 'strategique' },
+  { title: 'Responsable Moyens & Outillages - Qualité & Sécurité', company: 'Company B', role: 'strategique' },
+  { title: "Assistant de chargé d'affaire (binôme côté production)", company: 'Company B', role: 'operationnel' },
+  { title: 'Agent de logistique', company: 'Company B', role: 'operationnel' },
+  { title: 'Assistant de responsable production (ARP)', company: 'Company B', role: 'operationnel' },
 ];
 
 // Titres (français ou anglais) donnant accès aux questions stratégiques
@@ -134,54 +135,46 @@ export function RoleSelector({
             {t('form.company')} <span className="text-destructive">*</span>
           </span>
           <div className="flex gap-3 mt-2">
-            {/* Prodeval */}
+            {/* Company A */}
             <button
               type="button"
               onClick={() => {
-                onUpdateUserInfo({ ...userInfo, company: 'Prodeval' });
+                onUpdateUserInfo({ ...userInfo, company: 'Company A' });
                 setSelectedJobTitle(''); // Reset job title when company changes
                 setErrors((e) => ({ ...e, company: '', jobTitle: '' }));
               }}
               className={`relative flex-1 py-4 px-5 rounded-lg border-2 transition-all duration-200 flex flex-col items-center justify-center gap-2 ${
-                userInfo.company === 'Prodeval'
+                userInfo.company === 'Company A'
                   ? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/20'
                   : 'border-border bg-card hover:border-primary/50 hover:bg-primary/5'
               }`}
             >
-              <div className="h-16 w-48 flex items-center justify-center">
-                <img
-                  src="/AIMM_assessment/logo-prodeval.png"
-                  alt="Prodeval"
-                  className="object-contain"
-                />
+              <div className="h-16 w-48 flex flex-col items-center justify-center">
+                <span className="text-lg font-bold text-foreground">Company A</span>
               </div>
-              {userInfo.company === 'Prodeval' && (
+              {userInfo.company === 'Company A' && (
                 <CheckCircle2 className="w-4 h-4 text-primary absolute top-2 right-2" />
               )}
             </button>
 
-            {/* Aventech */}
+            {/* Company B */}
             <button
               type="button"
               onClick={() => {
-                onUpdateUserInfo({ ...userInfo, company: 'Aventech' });
+                onUpdateUserInfo({ ...userInfo, company: 'Company B' });
                 setSelectedJobTitle(''); // Reset job title when company changes
                 setErrors((e) => ({ ...e, company: '', jobTitle: '' }));
               }}
               className={`relative flex-1 py-4 px-5 rounded-lg border-2 transition-all duration-200 flex flex-col items-center justify-center gap-2 ${
-                userInfo.company === 'Aventech'
+                userInfo.company === 'Company B'
                   ? 'border-primary bg-primary/5 shadow-md ring-2 ring-primary/20'
                   : 'border-border bg-card hover:border-primary/50 hover:bg-primary/5'
               }`}
             >
-              <div className="h-14 w-40 flex items-center justify-center">
-                <img
-                  src="/AIMM_assessment/logo-aventech.png"
-                  alt="Aventech"
-                  className="object-contain"
-                />
+              <div className="h-16 w-48 flex flex-col items-center justify-center">
+                <span className="text-lg font-bold text-foreground">Company B</span>
               </div>
-              {userInfo.company === 'Aventech' && (
+              {userInfo.company === 'Company B' && (
                 <CheckCircle2 className="w-4 h-4 text-primary absolute top-2 right-2" />
               )}
             </button>
@@ -395,7 +388,7 @@ export function RoleSelector({
         <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg space-y-1">
           <p className="text-sm text-primary font-semibold">{t('form.summary')}</p>
           <p className="text-sm text-foreground">
-            <span className="font-medium">{t('form.summaryCompany')}</span> {userInfo.company}
+            <span className="font-medium">{t('form.summaryCompany')}</span> {companyLabel(userInfo.company)}
           </p>
           <p className="text-sm text-foreground">
             <span className="font-medium">{t('form.summaryName')}</span> {userInfo.firstName} {userInfo.lastName}

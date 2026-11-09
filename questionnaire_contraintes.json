@@ -1,7 +1,7 @@
 {
   "meta": {
     "titre": "AIMM Assessment — Questionnaire Grille de Maturité Logistique",
-    "entreprises": ["Prodeval", "Aventech"],
+    "entreprises": ["Company A", "Company B"],
     "total_questions_json": 65,
     "total_questions_affichees_max": 55,
     "date_export": "2026-04-28"
@@ -10,7 +10,7 @@
   "regles_globales": {
     "placeholder_partenaire": {
       "description": "Le mot {PARTNER} dans les questions et options est remplacé dynamiquement à l'affichage",
-      "logique": "Si l'utilisateur travaille chez Prodeval → {PARTNER} = AVENTECH. Si Aventech → {PARTNER} = PRODEVAL",
+      "logique": "Si l'utilisateur travaille chez Company A → {PARTNER} = COMPANY B. Si Company B → {PARTNER} = COMPANY A",
       "champs_concernes": ["question", "options"]
     },
     "option_hors_perimetre": {
@@ -699,26 +699,26 @@
   ],
 
   "postes_strategiques_predefinies": [
-    { "titre": "Chef de projet", "entreprise": "Aventech" },
-    { "titre": "Chef de projet", "entreprise": "Prodeval" },
-    { "titre": "Responsable d'achat", "entreprise": "Prodeval" },
-    { "titre": "Responsable d'achat", "entreprise": "Aventech" },
-    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Aventech" },
-    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Prodeval" },
-    { "titre": "Responsable Moyens & Outillages - Qualité & Sécurité", "entreprise": "Aventech" }
+    { "titre": "Chef de projet", "entreprise": "Company B" },
+    { "titre": "Chef de projet", "entreprise": "Company A" },
+    { "titre": "Responsable d'achat", "entreprise": "Company A" },
+    { "titre": "Responsable d'achat", "entreprise": "Company B" },
+    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Company B" },
+    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Company A" },
+    { "titre": "Responsable Moyens & Outillages - Qualité & Sécurité", "entreprise": "Company B" }
   ],
 
   "postes_operationnels_predefinies": [
-    { "titre": "Chargé d'affaire", "entreprise": "Prodeval" },
-    { "titre": "Chargé d'affaire (binôme)", "entreprise": "Aventech" },
-    { "titre": "Contrôleur FAT Élec", "entreprise": "Prodeval" },
-    { "titre": "Contrôleur FAT Méca", "entreprise": "Prodeval" },
-    { "titre": "Contrôleur Méca", "entreprise": "Aventech" },
-    { "titre": "Approvisionneur", "entreprise": "Prodeval" },
-    { "titre": "Planificateur", "entreprise": "Prodeval" },
-    { "titre": "Assistant de chargé d'affaire (binôme côté production)", "entreprise": "Aventech" },
-    { "titre": "Agent de logistique", "entreprise": "Aventech" },
-    { "titre": "Assistant de responsable production (ARP)", "entreprise": "Aventech" }
+    { "titre": "Chargé d'affaire", "entreprise": "Company A" },
+    { "titre": "Chargé d'affaire (binôme)", "entreprise": "Company B" },
+    { "titre": "Contrôleur FAT Élec", "entreprise": "Company A" },
+    { "titre": "Contrôleur FAT Méca", "entreprise": "Company A" },
+    { "titre": "Contrôleur Méca", "entreprise": "Company B" },
+    { "titre": "Approvisionneur", "entreprise": "Company A" },
+    { "titre": "Planificateur", "entreprise": "Company A" },
+    { "titre": "Assistant de chargé d'affaire (binôme côté production)", "entreprise": "Company B" },
+    { "titre": "Agent de logistique", "entreprise": "Company B" },
+    { "titre": "Assistant de responsable production (ARP)", "entreprise": "Company B" }
   ],
 
   "soumission": {

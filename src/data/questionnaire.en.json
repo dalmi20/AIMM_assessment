@@ -89,7 +89,7 @@
   {
     "dimension": "Market/technology",
     "indicator": "Frequency of shared market watch",
-    "question": "Do (AVENTECH/PRODEVAL) regularly discuss the biogas market and/or the associated technology?",
+    "question": "Do Company A / Company B regularly discuss the biogas market and/or the associated technology?",
     "options": [
       "Never",
       "Annually",
@@ -104,7 +104,7 @@
   {
     "dimension": "Market/technology",
     "indicator": "% of market/tech decisions made with partner involvement",
-    "question": "Does (AVENTECH/PRODEVAL) take part in the strategic decision-making process concerning the biogas market or the associated technology?",
+    "question": "Does Company A / Company B take part in the strategic decision-making process concerning the biogas market or the associated technology?",
     "options": [
       "Not at all",
       "Occasionally",
