@@ -15,6 +15,10 @@ import { useQuestionnaire } from '@/hooks/useQuestionnaire';
 import { RoleSelector } from '@/components/RoleSelector';
 import { QuestionCard } from '@/components/QuestionCard';
 import { DimensionNav } from '@/components/DimensionNav';
+import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { DIMENSION_DEFINITIONS, DIMENSION_GLOSSARY } from '@/data/dimensionContent';
+import { localizeDimension, localizeJobTitle, localizeQuestion } from '@/lib/localize';
 import {
   RotateCcw,
   ChevronLeft,
@@ -51,88 +55,15 @@ export default function Questionnaire() {
     removeAnswersForQuestions,
     isQuestionSkipped,
   } = useQuestionnaire();
+  const { lang, t } = useLanguage();
 
   // Whether the user has confirmed their info & role and entered the questionnaire
   const [questionnaireStarted, setQuestionnaireStarted] = useState(false);
   const [showDimensionGlossary, setShowDimensionGlossary] = useState(true);
   const [showResetDialog, setShowResetDialog] = useState(false);
 
-  const DIMENSION_GLOSSARY: Record<string, { term: string; definition: string }[]> = {
-    'Contrat de partenariat': [
-      { term: 'SLA', definition: 'Service Level Agreement — engagement contractuel sur les niveaux de service (délais, qualité, disponibilité).' },
-      { term: 'Accord-cadre', definition: 'Document formalisant les règles générales de la collaboration entre les deux entreprises.' },
-      { term: 'RACI', definition: 'Matrice indiquant qui est Responsable, Approbateur, Consulté et Informé pour chaque tâche.' },
-    ],
-    'Culture et valeurs Organisationnels': [
-      { term: 'Culture d\'entreprise', definition: 'Ensemble des valeurs, croyances et pratiques qui caractérisent le fonctionnement d\'une organisation.' },
-      { term: 'Valeurs partagées', definition: 'Principes communs acceptés et appliqués par les deux partenaires pour guider leurs interactions.' },
-    ],
-    'Marché/technologie': [
-      { term: 'Veille technologique', definition: 'Processus de surveillance des innovations et tendances du marché susceptibles d\'impacter la collaboration.' },
-      { term: 'Co-décision', definition: 'Prise de décision stratégique conjointe entre les deux partenaires sur les orientations marché ou techniques.' },
-    ],
-    'Coûts / Finances': [
-      { term: 'Coûts partagés', definition: 'Dépenses liées à la collaboration dont la charge est répartie entre les deux entreprises selon des règles définies.' },
-      { term: 'Budget collaboratif', definition: 'Enveloppe financière dédiée aux projets communs, connue et validée par les deux parties.' },
-    ],
-    'Rôles et responsabilités': [
-      { term: 'RACI', definition: 'Matrice indiquant qui est Responsable, Approbateur, Consulté et Informé pour chaque tâche.' },
-      { term: 'Zone grise', definition: 'Périmètre d\'action non clairement attribué, source potentielle de conflits ou de redondances.' },
-    ],
-    'Compétences': [
-      { term: 'Cartographie des compétences', definition: 'Inventaire structuré des savoir-faire disponibles au sein de chaque équipe.' },
-      { term: 'Formation croisée', definition: 'Formation organisée conjointement entre les deux entreprises pour renforcer la compréhension mutuelle.' },
-    ],
-    'Engagement': [
-      { term: 'Taux de participation', definition: 'Proportion des acteurs présents et actifs lors des réunions ou ateliers collaboratifs.' },
-      { term: 'Turnover', definition: 'Taux de renouvellement des membres de l\'équipe dédiée à la collaboration.' },
-    ],
-    'Définition des processus métiers': [
-      { term: 'Référentiel processus', definition: 'Document partagé décrivant l\'ensemble des étapes, responsables et flux d\'information du processus collaboratif.' },
-      { term: 'Point de coordination', definition: 'Étape du processus nécessitant une interaction directe entre les deux entreprises.' },
-      { term: 'Entrées/Sorties', definition: 'Informations ou livrables requis en entrée d\'une étape et produits en sortie.' },
-    ],
-    'Exécution des processus métiers': [
-      { term: 'Désynchronisation', definition: 'Décalage entre les activités prévues et réalisées par les deux partenaires, générant des retards.' },
-      { term: 'Itération', definition: 'Aller-retour nécessaire entre les parties pour finaliser une tâche ou valider une information.' },
-    ],
-    'Pilotage des processus métiers': [
-      { term: 'KPI', definition: 'Key Performance Indicator — indicateur clé mesurant l\'atteinte d\'un objectif de performance.' },
-      { term: 'Tableau de bord', definition: 'Outil visuel regroupant les KPI pour suivre la performance de la collaboration en temps réel.' },
-      { term: 'Revue de performance', definition: 'Réunion périodique d\'analyse des indicateurs et de prise de décision corrective.' },
-    ],
-    'Transparence des processus métiers': [
-      { term: 'Traçabilité', definition: 'Capacité à retrouver l\'historique complet d\'une action, décision ou événement dans le processus.' },
-      { term: 'Visibilité partagée', definition: 'Accès des deux partenaires aux mêmes informations sur l\'avancement des activités communes.' },
-    ],
-    'Gestion des incidents et risques': [
-      { term: 'Incident', definition: 'Événement non planifié perturbant le déroulement normal du processus collaboratif.' },
-      { term: 'Risque', definition: 'Probabilité qu\'un événement négatif se produise et impacte la collaboration.' },
-      { term: 'Plan de continuité', definition: 'Procédure garantissant la poursuite des opérations en cas de défaillance majeure.' },
-    ],
-    'Donnée de processus': [
-      { term: 'Donnée de processus', definition: 'Données échangées lors du fonctionnement du processus collaboratif : bon de livraison (BL), accusé de réception, détail de non-conformité, bon de commande, avis d\'expédition, etc.' },
-      { term: 'EDI', definition: 'Échange de Données Informatisé — transfert automatique et structuré de données entre systèmes.' },
-      { term: 'API', definition: 'Interface permettant à deux systèmes informatiques d\'échanger des données de manière automatisée.' },
-      { term: 'Données opérationnelles', definition: 'Données générées quotidiennement par l\'exécution des processus (commandes, stocks, livraisons).' },
-    ],
-    'Données de produits': [
-      { term: 'Donnée de produit', definition: 'Informations décrivant un produit tout au long de son cycle de vie : plans, spécifications techniques, nomenclatures, fiches produit, configurations, historique de modifications, etc.' },
-      { term: 'Référentiel produit', definition: 'Base de données centralisée contenant toutes les informations techniques et commerciales des produits.' },
-      { term: 'Données techniques', definition: 'Informations relatives aux caractéristiques, spécifications et configurations des produits.' },
-    ],
-    'Ingénierie des connaissances': [
-      { term: 'Capitalisation', definition: 'Processus de formalisation et de stockage des connaissances pour les rendre réutilisables.' },
-      { term: 'Base de connaissances', definition: 'Système structuré regroupant les savoirs, procédures et bonnes pratiques de la collaboration.' },
-    ],
-    'Gestion des connaissances': [
-      { term: 'REX', definition: 'Retour d\'Expérience — analyse structurée d\'un événement passé pour en tirer des enseignements.' },
-      { term: 'Transfer de connaissances', definition: 'Transmission formelle des savoirs et savoir-faire entre acteurs de la collaboration.' },
-    ],
-  };
-
   const [showSidebar, setShowSidebar] = useState(false);
-  const [navigationError, setNavigationError] = useState('');
+  const [navigationError, setNavigationError] = useState(false);
   const [activeQuestionIndex, setActiveQuestionIndex] = useState(0);
   // Open glossary panel and scroll to top when navigating to a new dimension
   useEffect(() => {
@@ -179,7 +110,7 @@ export default function Questionnaire() {
 
     try {
       const jsonData = exportAnswers();
-      generatePDF(exportData);
+      generatePDF(exportData, lang);
 
       await uploadJsonToDrive(
         `questionnaire-${safeName}-${date}`,
@@ -199,32 +130,27 @@ export default function Questionnaire() {
     reset();
     setQuestionnaireStarted(false);
     setShowResetDialog(false);
-    setNavigationError('');
+    setNavigationError(false);
   };
 
   const handleChangeRole = () => {
     setSelectedRole(null);
     setQuestionnaireStarted(false);
-    setNavigationError('');
+    setNavigationError(false);
   };
 
   const handleNavigateToPrevious = () => {
-    setNavigationError('');
+    setNavigationError(false);
     setActiveQuestionIndex(0);
     setCurrentDimensionIndex(Math.max(0, currentDimensionIndex - 1));
   };
 
   const handleNavigateToNext = () => {
     if (!isCurrentDimensionComplete()) {
-      const answeredCount = answers.filter(
-        (a) => a.dimension === currentDimensionName
-      ).length;
-      setNavigationError(
-        `Veuillez répondre à toutes les questions de cette dimension. ${answeredCount}/${currentDimensionQuestions.length} répondues.`
-      );
+      setNavigationError(true);
       return;
     }
-    setNavigationError('');
+    setNavigationError(false);
     setActiveQuestionIndex(0);
     setCurrentDimensionIndex(
       Math.min(dimensions.length - 1, currentDimensionIndex + 1)
@@ -236,13 +162,16 @@ export default function Questionnaire() {
     return (
       <div className="min-h-screen bg-background">
         <div className="max-w-4xl mx-auto px-4 py-12">
-          <div className="mb-12">
-            <h1 className="text-4xl font-bold text-foreground mb-2">
-              Grille de Maturité
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Collaboration Logistique
-            </p>
+          <div className="mb-12 flex items-start justify-between gap-4">
+            <div>
+              <h1 className="text-4xl font-bold text-foreground mb-2">
+                {t('app.title')}
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                {t('app.subtitle')}
+              </p>
+            </div>
+            <LanguageSwitch />
           </div>
 
           <RoleSelector
@@ -258,24 +187,11 @@ export default function Questionnaire() {
     );
   }
 
-  const DIMENSION_DEFINITIONS: Record<string, string> = {
-    'Contrat de partenariat': "Les accords formels et engagements contractuels entre les deux entreprises, définissant les responsabilités de chacune et les niveaux de service attendus (SLA).",
-    'Culture et valeurs Organisationnels': "L'alignement des valeurs, la confiance mutuelle et la compatibilité culturelle entre les équipes des deux entreprises pour favoriser une collaboration durable.",
-    'Marché/technologie': "La connaissance partagée des évolutions du marché et l'adoption des technologies pour améliorer la performance de la collaboration logistique.",
-    'Coûts / Finances': "La transparence et la gestion partagée des coûts liés à la collaboration, incluant la visibilité sur les dépenses et les mécanismes de partage des gains.",
-    'Rôles et responsabilités': "La clarté dans la définition des rôles et des responsabilités de chaque acteur impliqué dans les processus collaboratifs.",
-    'Compétences': "Les savoir-faire, formations et niveaux d'expertise des équipes pour assurer une collaboration logistique efficace et de qualité.",
-    'Engagement': "Le niveau d'implication, de motivation et d'adhésion des acteurs à la démarche collaborative et aux objectifs communs.",
-    'Définition des processus métiers': "La formalisation, la documentation et la standardisation des processus logistiques communs entre les deux entreprises.",
-    'Exécution des processus métiers': "La mise en œuvre opérationnelle et quotidienne des processus définis, ainsi que le respect des procédures établies.",
-    'Pilotage des processus métiers': "Le suivi, la mesure et l'analyse des indicateurs de performance des processus collaboratifs pour améliorer en continu.",
-    'Transparence des processus métiers': "La visibilité et le partage en temps réel des informations entre les équipes sur l'avancement et l'état des processus.",
-    'Gestion des incidents et risques': "La capacité à identifier, signaler, traiter et prévenir les incidents et risques pouvant affecter la collaboration logistique.",
-    'Donnée de processus': "La qualité, la disponibilité et le partage des données opérationnelles générées par les processus entre les deux entreprises.",
-    'Données de produits': "La gestion, la fiabilité et le partage des informations relatives aux produits tout au long de la chaîne logistique collaborative.",
-    'Ingénierie des connaissances': "La capitalisation, la structuration et la valorisation des connaissances techniques et métiers au service de la collaboration.",
-    'Gestion des connaissances': "Le partage, la transmission et la mise à jour des savoirs et bonnes pratiques entre les acteurs de la collaboration.",
-  };
+  const glossary = DIMENSION_GLOSSARY[lang][currentDimensionName];
+  const dimensionDefinition = DIMENSION_DEFINITIONS[lang][currentDimensionName];
+  const answeredInCurrentDimension = answers.filter(
+    (a) => a.dimension === currentDimensionName
+  ).length;
 
   const partnerCompany = userInfo.company === 'Prodeval' ? 'AVENTECH' : 'PRODEVAL';
   const userCompany = userInfo.company?.toUpperCase() || '';
@@ -298,17 +214,18 @@ export default function Questionnaire() {
               </button>
               <div>
                 <h1 className="text-2xl font-bold text-foreground">
-                  Questionnaire
+                  {t('header.title')}
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                  Collaboration Logistique
+                  {t('app.subtitle')}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <span className="text-sm font-medium text-foreground">
-                {progress}% complété
+                {t('header.completed', { percent: progress })}
               </span>
+              <LanguageSwitch />
             </div>
           </div>
           <Progress value={progress} className="h-2" />
@@ -327,7 +244,7 @@ export default function Questionnaire() {
               {/* User Info Card */}
               <Card className="p-4 bg-primary/5 border-primary/20 space-y-2">
                 <p className="text-xs font-semibold text-primary uppercase mb-1">
-                  Participant
+                  {t('sidebar.participant')}
                 </p>
                 <p className="text-sm font-medium text-foreground">
                   {userInfo.firstName} {userInfo.lastName}
@@ -337,10 +254,10 @@ export default function Questionnaire() {
                 </p>
                 <Separator />
                 <p className="text-xs font-semibold text-primary uppercase">
-                  Poste
+                  {t('sidebar.jobTitle')}
                 </p>
                 <p className="text-sm font-medium text-foreground">
-                  {userInfo.jobTitle || '—'}
+                  {userInfo.jobTitle ? localizeJobTitle(userInfo.jobTitle, lang) : '—'}
                 </p>
               </Card>
 
@@ -360,14 +277,14 @@ export default function Questionnaire() {
                   className="w-full gap-2"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  Réinitialiser
+                  {t('actions.reset')}
                 </Button>
                 <Button
                   onClick={handleChangeRole}
                   variant="ghost"
                   className="w-full"
                 >
-                  Changer de rôle
+                  {t('actions.changeRole')}
                 </Button>
               </div>
             </div>
@@ -379,24 +296,24 @@ export default function Questionnaire() {
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-2 flex-wrap">
                 <h2 className="text-3xl font-bold text-foreground">
-                  {currentDimensionName}
+                  {localizeDimension(currentDimensionName, lang)}
                 </h2>
                 {isCurrentDimensionComplete() && (
                   <CheckCircle2 className="w-8 h-8 text-emerald-500 flex-shrink-0" />
                 )}
-                {DIMENSION_GLOSSARY[currentDimensionName]?.length > 0 && (
+                {glossary?.length > 0 && (
                   <button
                     onClick={() => setShowDimensionGlossary(v => !v)}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-violet-700 bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-full hover:bg-violet-100 transition-colors"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
-                    {showDimensionGlossary ? 'Masquer le glossaire' : 'Glossaire'}
+                    {showDimensionGlossary ? t('glossary.hide') : t('glossary.show')}
                   </button>
                 )}
               </div>
-              {showDimensionGlossary && DIMENSION_GLOSSARY[currentDimensionName] && (
+              {showDimensionGlossary && glossary && (
                 <div className="mt-3 p-4 bg-violet-50 border border-violet-200 rounded-lg space-y-3">
-                  {DIMENSION_GLOSSARY[currentDimensionName].map(({ term, definition }) => (
+                  {glossary.map(({ term, definition }) => (
                     <div key={term} className="border-l-4 border-violet-400 pl-3">
                       <p className="text-sm font-semibold text-foreground">{term}</p>
                       <p className="text-sm text-muted-foreground mt-0.5">{definition}</p>
@@ -407,13 +324,13 @@ export default function Questionnaire() {
             </div>
 
             {/* Dimension Definition Card */}
-            {DIMENSION_DEFINITIONS[currentDimensionName] && (
+            {dimensionDefinition && (
               <Card className="mb-6 p-5 bg-blue-50/60 border-blue-200">
                 <p className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">
-                  Définition
+                  {t('dimension.definition')}
                 </p>
                 <p className="text-sm text-blue-900">
-                  {DIMENSION_DEFINITIONS[currentDimensionName]}
+                  {dimensionDefinition}
                 </p>
               </Card>
             )}
@@ -460,13 +377,16 @@ export default function Questionnaire() {
 
                     if (isQuestionSkipped(question)) return null;
 
+                    // Affichage traduit ; les réponses restent indexées sur le texte français
+                    const display = localizeQuestion(question, lang);
+
                     return (
                       <QuestionCard
                         key={index}
-                        dimension={question.dimension}
-                        indicator={question.indicator}
-                        question={resolveQuestion(question.question)}
-                        options={question.options.map(resolveQuestion)}
+                        dimension={display.dimension}
+                        indicator={display.indicator}
+                        question={resolveQuestion(display.question)}
+                        options={display.options.map(resolveQuestion)}
                         selectedOption={answer?.selectedOption}
                         isActive={index === activeQuestionIndex}
                         isLocked={isLocked}
@@ -478,7 +398,7 @@ export default function Questionnaire() {
                             optionIndex,
                             question.options[optionIndex]
                           );
-                          setNavigationError('');
+                          setNavigationError(false);
 
                           // Skip logic général (option 0 sur Q1)
                           if (index === 0 && !isCultureDimension && !isSkipExemptDimension) {
@@ -539,7 +459,12 @@ export default function Questionnaire() {
               <Card className="mb-6 p-4 bg-red-50 border border-red-200">
                 <div className="flex gap-3">
                   <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-red-700 font-medium">{navigationError}</p>
+                  <p className="text-sm text-red-700 font-medium">
+                    {t('nav.incomplete', {
+                      answered: answeredInCurrentDimension,
+                      total: currentDimensionQuestions.length,
+                    })}
+                  </p>
                 </div>
               </Card>
             )}
@@ -554,11 +479,11 @@ export default function Questionnaire() {
                   className="gap-2"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  Précédent
+                  {t('nav.previous')}
                 </Button>
 
                 <div className="text-sm text-muted-foreground">
-                  Dimension {currentDimensionIndex + 1} sur {dimensions.length}
+                  {t('nav.position', { current: currentDimensionIndex + 1, total: dimensions.length })}
                 </div>
 
                 <Button
@@ -567,7 +492,7 @@ export default function Questionnaire() {
                   className="gap-2"
                   variant={!isCurrentDimensionComplete() ? 'destructive' : 'default'}
                 >
-                  Suivant
+                  {t('nav.next')}
                   <ChevronRight className="w-4 h-4" />
                 </Button>
               </div>
@@ -577,10 +502,10 @@ export default function Questionnaire() {
             {isQuestionnaireComplete && (
               <Card className="mt-8 p-6 bg-emerald-50 border-emerald-200">
                 <h3 className="text-lg font-semibold text-emerald-900 mb-2">
-                  ✓ Questionnaire complété !
+                  {t('done.title')}
                 </h3>
                 <p className="text-emerald-800 mb-4">
-                  Merci pour votre contribution.
+                  {t('done.thanks')}
                 </p>
 
                 <Button
@@ -590,14 +515,14 @@ export default function Questionnaire() {
                   size="lg"
                 >
                   <Mail className="w-5 h-5" />
-                  {isSending ? 'Envoi en cours...' : 'Soumettre'}
+                  {isSending ? t('done.sending') : t('done.submit')}
                 </Button>
 
                 {sendStatus === 'success' && (
-                  <p className="text-sm text-emerald-700 text-center mt-3">✓ Réponses enregistrées avec succès !</p>
+                  <p className="text-sm text-emerald-700 text-center mt-3">{t('done.success')}</p>
                 )}
                 {sendStatus === 'error' && (
-                  <p className="text-sm text-red-600 text-center mt-3">Une erreur est survenue. Veuillez réessayer.</p>
+                  <p className="text-sm text-red-600 text-center mt-3">{t('done.error')}</p>
                 )}
               </Card>
             )}
@@ -609,15 +534,14 @@ export default function Questionnaire() {
       {/* Reset Dialog */}
       <AlertDialog open={showResetDialog} onOpenChange={setShowResetDialog}>
         <AlertDialogContent>
-          <AlertDialogTitle>Réinitialiser le questionnaire ?</AlertDialogTitle>
+          <AlertDialogTitle>{t('reset.title')}</AlertDialogTitle>
           <AlertDialogDescription>
-            Cette action supprimera toutes vos réponses et vous ramènera à la
-            page d'identification. Cette action ne peut pas être annulée.
+            {t('reset.description')}
           </AlertDialogDescription>
           <div className="flex justify-end gap-2">
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
             <AlertDialogAction onClick={handleReset} className="bg-destructive">
-              Réinitialiser
+              {t('actions.reset')}
             </AlertDialogAction>
           </div>
         </AlertDialogContent>

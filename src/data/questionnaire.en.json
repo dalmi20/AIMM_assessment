@@ -1,0 +1,967 @@
+[
+  {
+    "dimension": "Partnership contract",
+    "indicator": "Existence of a formal contract",
+    "question": "Is there a written contract between the two companies that defines the responsibilities of each in the logistics process?",
+    "options": [
+      "No, no contract",
+      "Yes, but verbal agreements only",
+      "Yes, partially written agreements",
+      "Yes, a formal contract",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Formalise an official agreement between partners specifying the service conditions, the expected quality level and the responsibilities of each party."
+  },
+  {
+    "dimension": "Partnership contract",
+    "indicator": "Agreements documented and accessible",
+    "question": "Is this contract easy to consult?",
+    "options": [
+      "No",
+      "Difficult to access",
+      "Partially accessible",
+      "Accessible",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Formalise an official agreement between partners specifying the service conditions, the expected quality level and the responsibilities of each party."
+  },
+  {
+    "dimension": "Partnership contract",
+    "indicator": "% of activities covered by the agreements",
+    "question": "What share of the logistics activities is covered by this contract?",
+    "options": [
+      "None",
+      "Less than half",
+      "More than half",
+      "All",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Formalise an official agreement between partners specifying the service conditions, the expected quality level and the responsibilities of each party."
+  },
+  {
+    "dimension": "Partnership contract",
+    "indicator": "% of commitments met",
+    "question": "Are the commitments defined in the contract met?",
+    "options": [
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Very often",
+      "Always",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Formalise an official agreement between partners specifying the service conditions, the expected quality level and the responsibilities of each party."
+  },
+  {
+    "dimension": "Partnership contract",
+    "indicator": "Incidents due to misunderstandings / month",
+    "question": "Are there problems caused by a misunderstanding of the contract?",
+    "options": [
+      "Very often (>5 times/month)",
+      "Often (3-5 times/month)",
+      "Sometimes (1-2 times/month)",
+      "Rarely (<1 time/month)",
+      "Never",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Formalise an official agreement between partners specifying the service conditions, the expected quality level and the responsibilities of each party."
+  },
+  {
+    "dimension": "Partnership contract",
+    "indicator": "Existence & frequency of review/update",
+    "question": "Are the agreements included in the contract reviewed and updated?",
+    "options": [
+      "Never revised",
+      "Annually or less often",
+      "From time to time (every six months)",
+      "Regularly (quarterly)",
+      "Continuously",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Formalise an official agreement between partners specifying the service conditions, the expected quality level and the responsibilities of each party."
+  },
+  {
+    "dimension": "Market/technology",
+    "indicator": "Frequency of shared market watch",
+    "question": "Do (AVENTECH/PRODEVAL) regularly discuss the biogas market and/or the associated technology?",
+    "options": [
+      "Never",
+      "Annually",
+      "Sometimes (every six months)",
+      "Regularly (quarterly)",
+      "In an organised and continuous way",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Jointly steer strategy between partners by regularly sharing and co-validating key decisions, market developments and product innovations/improvements."
+  },
+  {
+    "dimension": "Market/technology",
+    "indicator": "% of market/tech decisions made with partner involvement",
+    "question": "Does (AVENTECH/PRODEVAL) take part in the strategic decision-making process concerning the biogas market or the associated technology?",
+    "options": [
+      "Not at all",
+      "Occasionally",
+      "Often",
+      "Very often",
+      "Always - joint decisions",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Jointly steer strategy between you and {PARTNER} by regularly sharing and co-validating key decisions, market developments and product innovations/improvements."
+  },
+  {
+    "dimension": "Market/technology",
+    "indicator": "Existence of shared market-watch tools",
+    "question": "Are there shared tools for tracking market or technology developments?",
+    "options": [
+      "No tool in place",
+      "Tools used individually",
+      "Tools shared on an ad hoc basis",
+      "Tools shared and used regularly",
+      "Tools integrated into a common platform",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Jointly steer strategy between partners by regularly sharing and co-validating key decisions, market developments and product innovations/improvements."
+  },
+  {
+    "dimension": "Costs / Finance",
+    "indicator": "% of collaborative projects with explicitly shared costs",
+    "question": "Are the costs of joint (projects/deals) clearly defined and shared?",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Always",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure transparency and clear sharing between partners regarding costs, budgets and all financial aspects of joint projects."
+  },
+  {
+    "dimension": "Costs / Finance",
+    "indicator": "No. of financial disagreements / year",
+    "question": "Are there financial disagreements with {PARTNER} on joint projects/deals?",
+    "options": [
+      "Very often",
+      "Often",
+      "Sometimes",
+      "Rarely",
+      "Never",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure transparency and clear sharing between partners regarding costs, budgets and all financial aspects of joint projects.",
+    "skipExempt": true
+  },
+  {
+    "dimension": "Costs / Finance",
+    "indicator": "Frequency of joint budget/cost reviews",
+    "question": "Are the budgets and costs of product X reviewed together?",
+    "options": [
+      "Never",
+      "Annually",
+      "Occasionally (every six months)",
+      "Regularly (quarterly)",
+      "Continuous monitoring (monthly)",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure transparency and clear sharing between partners regarding costs, budgets and all financial aspects of joint projects."
+  },
+  {
+    "dimension": "Organisational culture and values",
+    "indicator": "% of staff reporting clear/shared values",
+    "question": "Are {PARTNER}'s working methods and values clear to you?",
+    "options": [
+      "Not clear",
+      "Partially clear (25-50%)",
+      "Clear (50-75%)",
+      "Very clear (75-90%)",
+      "Very clear and shared (>90%)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Foster acceptance of and respect for each partner's own working methods, culture and values."
+  },
+  {
+    "dimension": "Organisational culture and values",
+    "indicator": "No. of actions promoting a shared culture / year",
+    "question": "Are actions taken to improve the collaboration\n(e.g. after-work gatherings, joint events)?",
+    "options": [
+      "None (0)",
+      "Occasionally (1-2/year)",
+      "Regularly (3-6/year)",
+      "Frequently (>6/year)",
+      "Built into day-to-day operations",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Foster acceptance of and respect for each partner's own working methods, culture and values."
+  },
+  {
+    "dimension": "Organisational culture and values",
+    "indicator": "Rate of reported cultural conflicts",
+    "question": "Do you experience conflicts linked to cultural differences between you and {PARTNER}?",
+    "options": [
+      "Very often (>5 times/quarter)",
+      "Often (3-5 times/quarter)",
+      "Sometimes (1-2 times/quarter)",
+      "Rarely (<1 time/quarter)",
+      "Never",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Foster acceptance of and respect for each partner's own working methods, culture and values."
+  },
+  {
+    "dimension": "Skills",
+    "indicator": "% of key skills identified / mapped",
+    "question": "Have the key skills needed for the collaboration to run smoothly been identified?",
+    "options": [
+      "Not identified",
+      "Yes, identified",
+      "Yes, identified and mapped",
+      "Yes, mapped and regularly updated",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Identify, develop and coordinate the skills needed to foster mutual learning and strengthen the complementarity of skills between the partners."
+  },
+  {
+    "dimension": "Skills",
+    "indicator": "No. of joint training sessions / year",
+    "question": "Are joint training sessions organised with {PARTNER}?",
+    "options": [
+      "None",
+      "Rarely (once a year)",
+      "Occasionally (2-3 times/year)",
+      "Regularly (4-6 times/year)",
+      "Built into projects (>6 times/year)",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Identify, develop and coordinate the skills needed to foster mutual learning and strengthen the complementarity of skills between the partners."
+  },
+  {
+    "dimension": "Commitment",
+    "indicator": "Attendance rate at meetings / workshops",
+    "question": "Do the partners actively take part in meetings and workshops?",
+    "options": [
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Very often",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure the active and continuous involvement of the partners in order to achieve the shared objectives."
+  },
+  {
+    "dimension": "Commitment",
+    "indicator": "% of joint actions completed on time",
+    "question": "Are jointly conducted actions completed on time?",
+    "options": [
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Very often",
+      "Always",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure the active and continuous involvement of the partners in order to achieve the shared objectives."
+  },
+  {
+    "dimension": "Commitment",
+    "indicator": "Stability of dedicated teams (turnover)",
+    "question": "Are the teams dedicated to the collaboration stable?",
+    "options": [
+      "Very unstable",
+      "Unstable",
+      "Not very stable",
+      "Fairly stable",
+      "Very stable",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure the active and continuous involvement of the partners in order to achieve the shared objectives."
+  },
+  {
+    "dimension": "Commitment",
+    "indicator": "Partner satisfaction with involvement",
+    "question": "Are you satisfied with {PARTNER}'s involvement in achieving the collaboration objectives?",
+    "options": [
+      "Not at all satisfied",
+      "Not very satisfied",
+      "Satisfied",
+      "Very satisfied",
+      "Completely satisfied",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Ensure the active and continuous involvement of the partners in order to achieve the shared objectives."
+  },
+  {
+    "dimension": "Roles and responsibilities",
+    "indicator": "% of staff who know 'who does what' at the partner",
+    "question": "Do you clearly understand who does what at {PARTNER}?",
+    "options": [
+      "I don't know who does what at {PARTNER}",
+      "I have very limited knowledge of these roles",
+      "I have partial knowledge of these roles",
+      "I know these key roles well",
+      "I have a clear and comprehensive knowledge of these roles",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Clearly define each partner's roles and responsibilities to ensure that everyone's tasks, objectives and areas of action are well understood and assigned."
+  },
+  {
+    "dimension": "Roles and responsibilities",
+    "indicator": "% of roles formalised (RACI/org chart)",
+    "question": "Are the roles between your company and {PARTNER} clearly formalised?",
+    "options": [
+      "No roles formalised",
+      "Very few roles formalised",
+      "Some roles formalised",
+      "Most roles formalised",
+      "All roles are formalised and up to date",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Clearly define each partner's roles and responsibilities to ensure that everyone's tasks, objectives and areas of action are well understood and assigned."
+  },
+  {
+    "dimension": "Roles and responsibilities",
+    "indicator": "No. of overlaps / grey areas / year",
+    "question": "Are there overlaps or grey areas in responsibilities between the two companies?",
+    "options": [
+      "Very often (>10 times/year)",
+      "Often (6-10 times/year)",
+      "Sometimes (3-5 times/year)",
+      "Rarely (1-2 times/year)",
+      "Never",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Clearly define each partner's roles and responsibilities to ensure that everyone's tasks, objectives and areas of action are well understood and assigned."
+  },
+  {
+    "dimension": "Roles and responsibilities",
+    "indicator": "Formal update of responsibilities",
+    "question": "Are roles and responsibilities updated when people change?",
+    "options": [
+      "Never",
+      "Annually",
+      "Occasionally (every six months)",
+      "Regularly (quarterly)",
+      "At every significant change (proactive)",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Clearly define each partner's roles and responsibilities to ensure that everyone's tasks, objectives and areas of action are well understood and assigned."
+  },
+  {
+    "dimension": "Business process definition",
+    "indicator": "Existence of a shared process reference document",
+    "question": "Is there a common document describing the collaborative logistics process?",
+    "options": [
+      "No, no reference document",
+      "Individual processes only",
+      "Exists, but incomplete",
+      "Exists and complete",
+      "Exists, complete and kept up to date",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Formalise the working framework between the partners by clearly describing the points of interaction and the cooperative and/or collaborative activities."
+  },
+  {
+    "dimension": "Business process definition",
+    "indicator": "% of coordination points / key activities identified",
+    "question": "Have the steps (coordination points) where the two companies interact been identified?",
+    "options": [
+      "Not identified",
+      "Identified informally",
+      "Partially identified (50%)",
+      "Clearly identified (75%)",
+      "Fully identified and documented",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Formalise the working framework between the partners by clearly describing the points of interaction and the cooperative and/or collaborative activities."
+  },
+  {
+    "dimension": "Business process definition",
+    "indicator": "% of coordination points with defined inputs/outputs",
+    "question": "Is the information to be exchanged at these coordination points defined?",
+    "options": [
+      "Not defined at all",
+      "Rarely defined",
+      "Partially defined",
+      "Mostly defined",
+      "Fully defined",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Formalise the working framework between the partners by clearly describing the points of interaction and the cooperative and/or collaborative activities."
+  },
+  {
+    "dimension": "Business process definition",
+    "indicator": "Update lead time after a change",
+    "question": "Are the processes updated when a change occurs?",
+    "options": [
+      "Very late (>3 months)",
+      "With a delay (1-3 months)",
+      "Reasonable time (2-4 weeks)",
+      "Quickly (1-2 weeks)",
+      "Immediately (<1 week)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Formalise the working framework between the partners by clearly describing the points of interaction and the cooperative and/or collaborative activities."
+  },
+  {
+    "dimension": "Business process execution",
+    "indicator": "% of activities carried out according to the agreed schedule",
+    "question": "Are activities (e.g. receipt of equipment, dispatch of orders) carried out according to the planned schedule (the industrial plan)?",
+    "options": [
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Always",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Practical implementation of the processes by the various stakeholders."
+  },
+  {
+    "dimension": "Business process execution",
+    "indicator": "Frequency of desynchronisations per period",
+    "question": "Are there coordination problems or delays?",
+    "options": [
+      "Very often (>10 times/month)",
+      "Often (5–10 times/month)",
+      "Sometimes (2–4 times/month)",
+      "Rarely (<2 times/month)",
+      "Never",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Practical implementation of the processes by the various stakeholders."
+  },
+  {
+    "dimension": "Business process execution",
+    "indicator": "Smoothness of interactions",
+    "question": "Does it take many iterations (back-and-forth exchanges) to complete a task involving both companies?",
+    "options": [
+      "Many (>5 iterations)",
+      "Several (3-5 iterations)",
+      "A few (2-3 iterations)",
+      "Few (1 iteration)",
+      "None (continuous flow)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Practical implementation of the processes by the various stakeholders."
+  },
+  {
+    "dimension": "Business process execution",
+    "indicator": "Reaction time to deviations",
+    "question": "When a problem occurs, what is the reaction time?",
+    "options": [
+      "Very slow",
+      "Slow",
+      "Acceptable",
+      "Fast",
+      "Very fast",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Practical implementation of the processes by the various stakeholders."
+  },
+  {
+    "dimension": "Business process management",
+    "indicator": "Number of common KPIs defined",
+    "question": "Are there common indicators for monitoring the logistics process?",
+    "options": [
+      "None",
+      "Few (1-3)",
+      "Some (4-7)",
+      "Several (8-12)",
+      "Complete and suitable system (>12)",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Monitor and measure the performance of activities in order to achieve the shared objectives, as defined by performance indicators aligned with the business objectives."
+  },
+  {
+    "dimension": "Business process management",
+    "indicator": "% of coordination points covered by at least one indicator",
+    "question": "Are key exchanges (e.g. weekly meetings) tracked with indicators?",
+    "options": [
+      "Not at all",
+      "Partially",
+      "Mostly",
+      "Largely",
+      "Fully",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Monitor and measure the performance of activities in order to achieve the shared objectives, as defined by performance indicators aligned with the business objectives."
+  },
+  {
+    "dimension": "Business process management",
+    "indicator": "% of KPIs tracked",
+    "question": "Are the indicators updated regularly?",
+    "options": [
+      "Never",
+      "Sometimes (every six months)",
+      "Regularly (quarterly)",
+      "Very regularly (monthly)",
+      "Continuously",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Monitor and measure the performance of activities in order to achieve the shared objectives, as defined by performance indicators aligned with the business objectives."
+  },
+  {
+    "dimension": "Business process management",
+    "indicator": "Frequency / rate of joint reviews",
+    "question": "Is the performance of the process reviewed jointly with {PARTNER}?",
+    "options": [
+      "Never",
+      "Annually",
+      "Occasionally (every six months)",
+      "Regularly (monthly)",
+      "In a structured way (weekly)",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Monitor and measure the performance of activities in order to achieve the shared objectives, as defined by performance indicators aligned with the business objectives."
+  },
+  {
+    "dimension": "Business process management",
+    "indicator": "Presence of predictive tools / methods",
+    "question": "Do you use tools to anticipate deviations?",
+    "options": [
+      "No tools",
+      "Simple tools (manual tracking, Excel)",
+      "Intermediate tools (dashboards)",
+      "Advanced tools (predictive analytics)",
+      "Integrated tools with automatic alerts",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Monitor and measure the performance of activities in order to achieve the shared objectives, as defined by performance indicators aligned with the business objectives."
+  },
+  {
+    "dimension": "Business process management",
+    "indicator": "Ability to anticipate",
+    "question": "Are problems detected before they have a negative impact?",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Outside my scope"
+    ],
+    "role": "Strategic: department manager, project manager",
+    "definition": "Monitor and measure the performance of activities in order to achieve the shared objectives, as defined by performance indicators aligned with the business objectives."
+  },
+  {
+    "dimension": "Business process transparency",
+    "indicator": "Shared visibility rate",
+    "question": "Do you have visibility of the progress of the activities carried out by {PARTNER} that concern you?",
+    "options": [
+      "Very little",
+      "Partially",
+      "Largely",
+      "Very largely",
+      "Fully",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Ensure clarity and openness in the way processes, methods and decision-making steps are communicated and carried out between the partners."
+  },
+  {
+    "dimension": "Business process transparency",
+    "indicator": "Coverage of key decisions",
+    "question": "Are important decisions shared in a timely manner?",
+    "options": [
+      "Never shared in time",
+      "Rarely shared in time",
+      "Sometimes shared in time",
+      "Often shared in time",
+      "Always shared in time",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Ensure clarity and openness in the way processes, methods and decision-making steps are communicated and carried out between the partners."
+  },
+  {
+    "dimension": "Business process transparency",
+    "indicator": "Depth of traceability",
+    "question": "Is it easy to trace the history and causes of a problem?",
+    "options": [
+      "Very difficult (no record)",
+      "Difficult (partial records)",
+      "Possible (with effort)",
+      "Easy (structured system)",
+      "Very easy (full automated traceability)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Ensure clarity and openness in the way processes, methods and decision-making steps are communicated and carried out between the partners."
+  },
+  {
+    "dimension": "Incident and risk management",
+    "indicator": "% of incidents handled jointly according to a procedure",
+    "question": "Are incidents (e.g. non-conformities, delivery delays, safety on the assembly line) handled jointly?",
+    "options": [
+      "Never – Incidents are handled individually by each organisation.",
+      "Rarely – Joint handling exists but remains exceptional.",
+      "Sometimes – Some incidents are handled jointly.",
+      "Often – Most incidents are handled jointly.",
+      "Always – All incidents are systematically handled jointly.",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define policies and procedures to ensure the continued smooth running and safety of business processes, particularly in the event of failure or difficulty."
+  },
+  {
+    "dimension": "Incident and risk management",
+    "indicator": "Reaction time to incidents",
+    "question": "Reaction time to these incidents",
+    "options": [
+      "Slow (>48h)",
+      "Acceptable (<48h)",
+      "Fast (<24h)",
+      "Very fast (<12h)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define policies and procedures to ensure the continued smooth running and safety of business processes, particularly in the event of failure or difficulty."
+  },
+  {
+    "dimension": "Incident and risk management",
+    "indicator": "Risk anticipation rate",
+    "question": "Do you ever detect a problem before it occurs?",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Almost always",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define policies and procedures to ensure the continued smooth running and safety of business processes, particularly in the event of failure or difficulty."
+  },
+  {
+    "dimension": "Incident and risk management",
+    "indicator": "Post-incident improvement rate",
+    "question": "Are incidents used to improve the processes?",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Systematically",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define policies and procedures to ensure the continued smooth running and safety of business processes, particularly in the event of failure or difficulty."
+  },
+  {
+    "dimension": "Process data",
+    "indicator": "Sharing method",
+    "question": "How do you share the data needed in the collaborative logistics process?",
+    "options": [
+      "Informal (verbal)",
+      "Structured manual sharing (emails)",
+      "Structured sharing (SharePoint)",
+      "Advanced automatic (API)",
+      "Real time (integrated systems)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the data generated by the processes (status, performance, events) and shared between partners."
+  },
+  {
+    "dimension": "Process data",
+    "indicator": "Data completeness rate",
+    "question": "Is the shared process data complete?",
+    "options": [
+      "Rarely complete",
+      "Sometimes complete",
+      "Often complete",
+      "Very often complete",
+      "Always complete",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the data generated by the processes (status, performance, events) and shared between partners."
+  },
+  {
+    "dimension": "Process data",
+    "indicator": "Propagation lead time",
+    "question": "How long does it take for data to propagate at {PARTNER}?",
+    "options": [
+      "Several days (>3 days)",
+      "After some delay (1-3 days)",
+      "Quickly",
+      "Very quickly",
+      "In real time",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the data generated by the processes (status, performance, events) and shared between partners."
+  },
+  {
+    "dimension": "Process data",
+    "indicator": "Agreed exchange formats",
+    "question": "Have you defined common formats for exchanging data?",
+    "options": [
+      "No, no standard",
+      "Yes, rarely applied",
+      "Yes, often applied",
+      "Yes, always applied",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the data generated by the processes (status, performance, events) and shared between partners."
+  },
+  {
+    "dimension": "Process data",
+    "indicator": "Synchronisation error rate",
+    "question": "Are there errors or inconsistencies in the data exchanged?",
+    "options": [
+      "Rarely (<10%)",
+      "Sometimes (<20%)",
+      "Often (<50%)",
+      "Very often (50-80%)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the data generated by the processes (status, performance, events) and shared between partners."
+  },
+  {
+    "dimension": "Product data",
+    "indicator": "Product data sharing rate",
+    "question": "Is product data accessible to {PARTNER}?",
+    "options": [
+      "No, not at all",
+      "Very little",
+      "Partially",
+      "Largely",
+      "Fully",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the product data (specifications, configurations, history) shared between partners."
+  },
+  {
+    "dimension": "Product data",
+    "indicator": "Access method",
+    "question": "How does {PARTNER} access product data?",
+    "options": [
+      "On request only",
+      "Ad hoc access: access granted occasionally, at specific times or for specific needs.",
+      "Regular access: frequent, scheduled access (e.g. periodic consultations).",
+      "Permanent access: continuous access to the data, with no time restriction.",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the product data (specifications, configurations, history) shared between partners."
+  },
+  {
+    "dimension": "Product data",
+    "indicator": "Existence of a common source",
+    "question": "Where is product data located?",
+    "options": [
+      "In several places",
+      "Partially grouped in one system",
+      "Mainly centralised in one system",
+      "Fully centralised in a single system (e.g. SharePoint)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the product data (specifications, configurations, history) shared between partners."
+  },
+  {
+    "dimension": "Product data",
+    "indicator": "Uniqueness rate",
+    "question": "Is product data consistent and free of duplicates (data versions)?",
+    "options": [
+      "Very low consistency, many duplicates",
+      "Limited consistency, frequent duplicates",
+      "Partial consistency, some duplicates",
+      "Good consistency, rare duplicates",
+      "Full consistency, no duplicates",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the product data (specifications, configurations, history) shared between partners."
+  },
+  {
+    "dimension": "Product data",
+    "indicator": "Lead time for communicating changes",
+    "question": "How long does it take for product data changes to be communicated at {PARTNER}?",
+    "options": [
+      "Never shared",
+      "With a long delay",
+      "With a slight delay",
+      "Quickly",
+      "In real time",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Guarantee the availability and quality of the product data (specifications, configurations, history) shared between partners."
+  },
+  {
+    "dimension": "Knowledge engineering",
+    "indicator": "Formalisation rate",
+    "question": "Is the key knowledge for the collaboration documented?\n(For example: a document explaining how to carry out a task step by step.)",
+    "options": [
+      "Not documented",
+      "Partially documented",
+      "Mostly documented",
+      "Largely documented",
+      "Fully documented",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define common methods for modelling, structuring and formalising the knowledge needed for collaboration and decision-making between partners."
+  },
+  {
+    "dimension": "Knowledge engineering",
+    "indicator": "Level of structuring",
+    "question": "How is this knowledge organised?\n(For example: folders sorted by activity or by process on SharePoint.)",
+    "options": [
+      "Not organised",
+      "Simple organisation",
+      "Sorted by category",
+      "Clear structure",
+      "Formal model",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define common methods for modelling, structuring and formalising the knowledge needed for collaboration and decision-making between partners."
+  },
+  {
+    "dimension": "Knowledge engineering",
+    "indicator": "Existence of a common language",
+    "question": "Is there a common vocabulary or glossary between the partners?\n(For example: a shared guide describing terms and working methods.)",
+    "options": [
+      "No, different vocabularies",
+      "Partially (a few common terms)",
+      "Partial glossary",
+      "Yes, complete glossary",
+      "Yes, shared ontology used by everyone",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define common methods for modelling, structuring and formalising the knowledge needed for collaboration and decision-making between partners."
+  },
+  {
+    "dimension": "Knowledge engineering",
+    "indicator": "Reuse rate",
+    "question": "Is documented knowledge reused? (For example: an existing guide is reused without starting from scratch.)",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Very often",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Define common methods for modelling, structuring and formalising the knowledge needed for collaboration and decision-making between partners."
+  },
+  {
+    "dimension": "Knowledge management",
+    "indicator": "Knowledge loss rate (% of critical knowledge lost)",
+    "question": "Do you lose important knowledge (departures, turnover)?\n(For example: an expert leaves, and nobody knows how a key step of the process works.)",
+    "options": [
+      "Very often",
+      "Often",
+      "Sometimes",
+      "Rarely",
+      "Never",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Put practices in place to capture, store, share and update knowledge between partners."
+  },
+  {
+    "dimension": "Knowledge management",
+    "indicator": "Existence of storage spaces (available platforms)",
+    "question": "Is there a common space for storing knowledge?\n(For example: a shared folder.)",
+    "options": [
+      "No common space",
+      "Informal space (ad hoc sharing)",
+      "Defined space but little used",
+      "Structured space in active use",
+      "Central space embedded in working practices",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Put practices in place to capture, store, share and update knowledge between partners."
+  },
+  {
+    "dimension": "Knowledge management",
+    "indicator": "Contribution rate (frequency of additions)",
+    "question": "Is new knowledge added regularly?\n(For example: after a problem, a new procedure is documented.)",
+    "options": [
+      "Never",
+      "Annually",
+      "Rarely (every six months)",
+      "Regularly (monthly)",
+      "Very regularly (weekly)",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Put practices in place to capture, store, share and update knowledge between partners."
+  },
+  {
+    "dimension": "Knowledge management",
+    "indicator": "Continuous learning index (no. of resulting improvements)",
+    "question": "Does knowledge capitalisation lead to concrete improvements?\n(For example: fewer errors, fewer delays, better coordination between teams.)",
+    "options": [
+      "No observable impact",
+      "Very limited impact",
+      "Moderate impact",
+      "Significant impact",
+      "Systematic impact",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Put practices in place to capture, store, share and update knowledge between partners."
+  },
+  {
+    "dimension": "Knowledge management",
+    "indicator": "Day-to-day integration (% of decisions/actions using the knowledge)",
+    "question": "Is capitalised knowledge used on a day-to-day basis?\n(For example: operators consult the procedures before carrying out a task.)",
+    "options": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Systematically",
+      "Outside my scope"
+    ],
+    "role": "All stakeholders involved in the collaboration",
+    "definition": "Put practices in place to capture, store, share and update knowledge between partners."
+  }
+]

@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card';
 import { CheckCircle2, AlertCircle, Zap, Info, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface QuestionCardProps {
   dimension: string;
@@ -31,6 +32,7 @@ export function QuestionCard({
   const isAnswered = selectedOption !== undefined;
   const cardRef = useRef<HTMLDivElement>(null);
   const [showDefinition, setShowDefinition] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (isActive && cardRef.current) {
@@ -44,7 +46,7 @@ export function QuestionCard({
       return (
         <span className="inline-flex items-center gap-1.5 text-slate-400 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full text-xs font-medium">
           <Lock className="w-3.5 h-3.5" />
-          Verrouillé
+          {t('status.locked')}
         </span>
       );
     }
@@ -52,7 +54,7 @@ export function QuestionCard({
       return (
         <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full text-xs font-medium">
           <CheckCircle2 className="w-3.5 h-3.5" />
-          Répondu
+          {t('status.answered')}
         </span>
       );
     }
@@ -60,14 +62,14 @@ export function QuestionCard({
       return (
         <span className="inline-flex items-center gap-1.5 text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full text-xs font-semibold animate-pulse">
           <Zap className="w-3.5 h-3.5" />
-          Actuelle
+          {t('status.current')}
         </span>
       );
     }
     return (
       <span className="inline-flex items-center gap-1.5 text-slate-400 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-full text-xs font-medium">
         <AlertCircle className="w-3.5 h-3.5" />
-        Attente
+        {t('status.pending')}
       </span>
     );
   };
@@ -120,7 +122,7 @@ export function QuestionCard({
             >
               <Info className="w-3 h-3" />
               <span className="underline decoration-dotted underline-offset-2">
-                {showDefinition ? 'Masquer la définition' : 'Voir la définition'}
+                {showDefinition ? t('definition.hide') : t('definition.show')}
               </span>
             </button>
           )}

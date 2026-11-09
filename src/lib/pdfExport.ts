@@ -1,6 +1,9 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import type { Answer, UserInfo } from '@/hooks/useQuestionnaire';
+import { translate } from '@/lib/i18n';
+import type { Language, TranslationKey, TranslationVars } from '@/lib/i18n';
+import { localizeAnswer, localizeRole } from '@/lib/localize';
 
 interface ExportData {
   userInfo: UserInfo;
@@ -10,7 +13,9 @@ interface ExportData {
   completionPercentage: number;
 }
 
-export function generatePDF(data: ExportData): void {
+export function generatePDF(data: ExportData, lang: Language = 'fr'): void {
+  const t = (key: TranslationKey, vars?: TranslationVars) => translate(lang, key, vars);
+  const answers = data.answers.map((answer) => localizeAnswer(answer, lang));
   const doc = new jsPDF();
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -29,11 +34,11 @@ export function generatePDF(data: ExportData): void {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(24);
   doc.setFont('helvetica', 'bold');
-  doc.text('Grille de Maturité', 20, 25);
+  doc.text(t('app.title'), 20, 25);
 
   doc.setFontSize(12);
   doc.setFont('helvetica', 'normal');
-  doc.text('Collaboration Logistique', 20, 33);
+  doc.text(t('app.subtitle'), 20, 33);
 
   yPosition = 50;
 
@@ -41,23 +46,23 @@ export function generatePDF(data: ExportData): void {
   doc.setTextColor(textColor[0], textColor[1], textColor[2]);
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('Informations du Participant', 20, yPosition);
+  doc.text(t('pdf.participantInfo'), 20, yPosition);
 
   yPosition += 10;
   doc.setFontSize(11);
   doc.setFont('helvetica', 'normal');
 
   const infoData = [
-    ['Entreprise', data.userInfo.company || 'N/A'],
-    ['Prénom', data.userInfo.firstName || 'N/A'],
-    ['Nom', data.userInfo.lastName || 'N/A'],
-    ['Rôle', data.role || 'N/A'],
-    ['Date d\'export', new Date().toLocaleDateString('fr-FR')],
+    [t('form.company'), data.userInfo.company || 'N/A'],
+    [t('form.firstName'), data.userInfo.firstName || 'N/A'],
+    [t('form.lastName'), data.userInfo.lastName || 'N/A'],
+    [t('pdf.role'), data.role ? localizeRole(data.role, lang) : 'N/A'],
+    [t('pdf.exportDate'), new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB')],
   ];
 
   autoTable(doc, {
     startY: yPosition,
-    head: [['Champ', 'Valeur']],
+    head: [[t('pdf.field'), t('pdf.value')]],
     body: infoData,
     theme: 'grid',
     headStyles: {
@@ -79,21 +84,21 @@ export function generatePDF(data: ExportData): void {
   // Section Résumé
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('Résumé de Complétion', 20, yPosition);
+  doc.text(t('pdf.summary'), 20, yPosition);
 
   yPosition += 10;
   doc.setFontSize(11);
   doc.setFont('helvetica', 'normal');
 
   const summaryData = [
-    ['Total de questions', data.totalQuestions.toString()],
-    ['Questions répondues', data.answers.length.toString()],
-    ['Taux de complétion', `${data.completionPercentage}%`],
+    [t('pdf.totalQuestions'), data.totalQuestions.toString()],
+    [t('pdf.answeredQuestions'), data.answers.length.toString()],
+    [t('pdf.completionRate'), `${data.completionPercentage}%`],
   ];
 
   autoTable(doc, {
     startY: yPosition,
-    head: [['Métrique', 'Valeur']],
+    head: [[t('pdf.metric'), t('pdf.value')]],
     body: summaryData,
     theme: 'grid',
     headStyles: {
@@ -121,13 +126,13 @@ export function generatePDF(data: ExportData): void {
   // Section Réponses détaillées
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.text('Réponses Détaillées', 20, yPosition);
+  doc.text(t('pdf.details'), 20, yPosition);
 
   yPosition += 10;
 
   // Grouper les réponses par dimension
-  const answersByDimension: Record<string, Answer[]> = {};
-  data.answers.forEach((answer) => {
+  const answersByDimension: Record<string, typeof answers> = {};
+  answers.forEach((answer) => {
     if (!answersByDimension[answer.dimension]) {
       answersByDimension[answer.dimension] = [];
     }
@@ -158,7 +163,7 @@ export function generatePDF(data: ExportData): void {
 
     autoTable(doc, {
       startY: yPosition,
-      head: [['Indicateur', 'Question', 'Réponse']],
+      head: [[t('pdf.indicator'), t('pdf.question'), t('pdf.answer')]],
       body: dimensionAnswersData,
       theme: 'grid',
       headStyles: {
@@ -191,7 +196,7 @@ export function generatePDF(data: ExportData): void {
     doc.setFontSize(9);
     doc.setTextColor(150, 150, 150);
     doc.text(
-      `Page ${i} sur ${pageCount}`,
+      t('pdf.page', { current: i, total: pageCount }),
       pageWidth / 2,
       pageHeight - 10,
       { align: 'center' }

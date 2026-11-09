@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import questionsData from '@/data/questionnaire.json';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 export interface Question {
   dimension: string;
@@ -35,6 +36,7 @@ export interface QuestionnaireState {
 }
 
 export function useQuestionnaire() {
+  const { lang } = useLanguage();
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [currentDimensionIndex, setCurrentDimensionIndex] = useState(0);
@@ -229,6 +231,7 @@ export function useQuestionnaire() {
           firstName: userInfo.firstName,
           lastName: userInfo.lastName,
           role: selectedRole,
+          language: lang,
           totalQuestions: filteredQuestions.length,
           answeredQuestions: answers.length,
           completionPercentage: progress,
@@ -245,7 +248,7 @@ export function useQuestionnaire() {
       null,
       2
     );
-  }, [selectedRole, filteredQuestions.length, answers, progress, userInfo]);
+  }, [selectedRole, filteredQuestions.length, answers, progress, userInfo, lang]);
 
   return {
     selectedRole,

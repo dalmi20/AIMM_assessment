@@ -6,6 +6,9 @@ import { Label } from '@/components/ui/label';
 
 import { CheckCircle2, Users, Briefcase, Building2, User, PlusCircle } from 'lucide-react';
 import type { UserInfo } from '@/hooks/useQuestionnaire';
+import { useLanguage } from '@/contexts/LanguageContext';
+import type { TranslationKey } from '@/lib/i18n';
+import { localizeJobTitle } from '@/lib/localize';
 
 interface RoleSelectorProps {
   roles: string[];
@@ -39,6 +42,9 @@ const INITIAL_jobTitles: JobTitle[] = [
   { title: 'Assistant de responsable production (ARP)', company: 'Aventech', role: 'operationnel' },
 ];
 
+// Titres (français ou anglais) donnant accès aux questions stratégiques
+const STRATEGIC_TITLE = /^(responsable|chef|direct|manager|head)|\b(manager|director)\b/i;
+
 export function RoleSelector({
   roles,
   selectedRole,
@@ -47,7 +53,8 @@ export function RoleSelector({
   onUpdateUserInfo,
   onConfirm,
 }: RoleSelectorProps) {
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { lang, t } = useLanguage();
+  const [errors, setErrors] = useState<Record<string, TranslationKey | ''>>({});
   const [selectedJobTitle, setSelectedJobTitle] = useState<string>('');
   const [jobTitles, setJobTitles] = useState<JobTitle[]>(() => {
     try {
@@ -84,11 +91,11 @@ export function RoleSelector({
     : [];
 
   const validate = () => {
-    const newErrors: Record<string, string> = {};
-    if (!userInfo.company) newErrors.company = "Veuillez sélectionner une entreprise.";
-    if (!userInfo.firstName.trim()) newErrors.firstName = "Le prénom est requis.";
-    if (!userInfo.lastName.trim()) newErrors.lastName = "Le nom est requis.";
-    if (!selectedJobTitle) newErrors.jobTitle = "Veuillez sélectionner votre poste.";
+    const newErrors: Record<string, TranslationKey> = {};
+    if (!userInfo.company) newErrors.company = 'form.errorCompany';
+    if (!userInfo.firstName.trim()) newErrors.firstName = 'form.errorFirstName';
+    if (!userInfo.lastName.trim()) newErrors.lastName = 'form.errorLastName';
+    if (!selectedJobTitle) newErrors.jobTitle = 'form.errorJobTitle';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -113,10 +120,10 @@ export function RoleSelector({
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-foreground mb-1 flex items-center gap-2">
             <User className="w-6 h-6 text-primary" />
-            Vos informations
+            {t('form.title')}
           </h2>
           <p className="text-muted-foreground">
-            Renseignez votre entreprise, votre prénom et votre nom avant de commencer.
+            {t('form.intro')}
           </p>
         </div>
 
@@ -124,7 +131,7 @@ export function RoleSelector({
         <div className="mb-6">
           <span className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
             <Building2 className="w-4 h-4 text-primary" />
-            Entreprise <span className="text-destructive">*</span>
+            {t('form.company')} <span className="text-destructive">*</span>
           </span>
           <div className="flex gap-3 mt-2">
             {/* Prodeval */}
@@ -180,7 +187,7 @@ export function RoleSelector({
             </button>
           </div>
           {errors.company && (
-            <p className="text-destructive text-xs mt-1">{errors.company}</p>
+            <p className="text-destructive text-xs mt-1">{t(errors.company)}</p>
           )}
         </div>
 
@@ -188,11 +195,11 @@ export function RoleSelector({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div className="space-y-1">
             <Label htmlFor="firstName" className="text-sm font-semibold text-foreground">
-              Prénom <span className="text-destructive">*</span>
+              {t('form.firstName')} <span className="text-destructive">*</span>
             </Label>
             <Input
               id="firstName"
-              placeholder="Votre prénom"
+              placeholder={t('form.firstNamePlaceholder')}
               value={userInfo.firstName}
               onChange={(e) => {
                 onUpdateUserInfo({ ...userInfo, firstName: e.target.value });
@@ -201,17 +208,17 @@ export function RoleSelector({
               className={errors.firstName ? 'border-destructive' : ''}
             />
             {errors.firstName && (
-              <p className="text-destructive text-xs">{errors.firstName}</p>
+              <p className="text-destructive text-xs">{t(errors.firstName)}</p>
             )}
           </div>
 
           <div className="space-y-1">
             <Label htmlFor="lastName" className="text-sm font-semibold text-foreground">
-              Nom <span className="text-destructive">*</span>
+              {t('form.lastName')} <span className="text-destructive">*</span>
             </Label>
             <Input
               id="lastName"
-              placeholder="Votre nom de famille"
+              placeholder={t('form.lastNamePlaceholder')}
               value={userInfo.lastName}
               onChange={(e) => {
                 onUpdateUserInfo({ ...userInfo, lastName: e.target.value });
@@ -220,7 +227,7 @@ export function RoleSelector({
               className={errors.lastName ? 'border-destructive' : ''}
             />
             {errors.lastName && (
-              <p className="text-destructive text-xs">{errors.lastName}</p>
+              <p className="text-destructive text-xs">{t(errors.lastName)}</p>
             )}
           </div>
         </div>
@@ -229,7 +236,7 @@ export function RoleSelector({
         <div className="space-y-1 mt-4">
           <label htmlFor="jobTitle" className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Briefcase className="w-4 h-4 text-primary" />
-            Poste / Fonction <span className="text-destructive">*</span>
+            {t('form.jobTitle')} <span className="text-destructive">*</span>
           </label>
           <select
             id="jobTitle"
@@ -239,7 +246,7 @@ export function RoleSelector({
               setSelectedJobTitle(title);
               onUpdateUserInfo({ ...userInfo, jobTitle: title });
               setErrors((err) => ({ ...err, jobTitle: '' }));
-              const isStrategique = /^(responsable|chef|direct|manager)/i.test(title);
+              const isStrategique = STRATEGIC_TITLE.test(title);
               onSelectRole(isStrategique
                 ? 'Stratégique: un responsable de service, chef de projet'
                 : 'Tous les acteurs impliqués dans la collaboration');
@@ -251,17 +258,17 @@ export function RoleSelector({
           >
             <option value="">
               {userInfo.company
-                ? 'Sélectionnez votre poste'
-                : "Sélectionnez d'abord une entreprise"}
+                ? t('form.selectJob')
+                : t('form.selectCompanyFirst')}
             </option>
             {filteredJobTitles.map((job, idx) => (
               <option key={`${job.title}-${idx}`} value={job.title}>
-                {job.title}
+                {localizeJobTitle(job.title, lang)}
               </option>
             ))}
           </select>
           {errors.jobTitle && (
-            <p className="text-destructive text-xs mt-1">{errors.jobTitle}</p>
+            <p className="text-destructive text-xs mt-1">{t(errors.jobTitle)}</p>
           )}
 
           {/* Option : poste non trouvé */}
@@ -274,12 +281,12 @@ export function RoleSelector({
                   className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
                 >
                   <PlusCircle className="w-3.5 h-3.5" />
-                  Mon poste n'est pas dans la liste
+                  {t('form.jobNotListed')}
                 </button>
               ) : (
                 <div className="flex gap-2 mt-1">
                   <Input
-                    placeholder="Saisissez votre poste..."
+                    placeholder={t('form.customJobPlaceholder')}
                     value={customJobTitle}
                     onChange={(e) => setCustomJobTitle(e.target.value)}
                     className="text-sm"
@@ -290,7 +297,7 @@ export function RoleSelector({
                     disabled={!customJobTitle.trim()}
                     onClick={() => {
                       const trimmed = customJobTitle.trim();
-                      const isStrategique = /^(responsable|chef|direct|manager)/i.test(trimmed);
+                      const isStrategique = STRATEGIC_TITLE.test(trimmed);
                       const newJob: JobTitle = {
                         title: trimmed,
                         company: userInfo.company!,
@@ -312,7 +319,7 @@ export function RoleSelector({
                       setShowCustomInput(false);
                     }}
                   >
-                    Ajouter
+                    {t('common.add')}
                   </Button>
                   <Button
                     type="button"
@@ -320,7 +327,7 @@ export function RoleSelector({
                     variant="ghost"
                     onClick={() => { setShowCustomInput(false); setCustomJobTitle(''); }}
                   >
-                    Annuler
+                    {t('common.cancel')}
                   </Button>
                 </div>
               )}
@@ -386,15 +393,15 @@ export function RoleSelector({
       {/* ── Récapitulatif & Bouton de confirmation ── */}
       {isFormComplete && (
         <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg space-y-1">
-          <p className="text-sm text-primary font-semibold">Récapitulatif</p>
+          <p className="text-sm text-primary font-semibold">{t('form.summary')}</p>
           <p className="text-sm text-foreground">
-            <span className="font-medium">Entreprise :</span> {userInfo.company}
+            <span className="font-medium">{t('form.summaryCompany')}</span> {userInfo.company}
           </p>
           <p className="text-sm text-foreground">
-            <span className="font-medium">Nom :</span> {userInfo.firstName} {userInfo.lastName}
+            <span className="font-medium">{t('form.summaryName')}</span> {userInfo.firstName} {userInfo.lastName}
           </p>
           <p className="text-sm text-foreground">
-            <span className="font-medium">Poste :</span> {selectedJobTitle}
+            <span className="font-medium">{t('form.summaryJob')}</span> {localizeJobTitle(selectedJobTitle, lang)}
           </p>
      
         </div>
@@ -406,7 +413,7 @@ export function RoleSelector({
         size="lg"
         disabled={!isFormComplete}
       >
-        Commencer le questionnaire
+        {t('form.start')}
       </Button>
     </div>
   );

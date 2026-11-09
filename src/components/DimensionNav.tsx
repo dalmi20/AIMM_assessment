@@ -1,5 +1,7 @@
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { localizeDimension } from '@/lib/localize';
 
 interface DimensionNavProps {
   dimensions: [string, any[]][];
@@ -14,10 +16,12 @@ export function DimensionNav({
   onSelectDimension,
   getDimensionProgress,
 }: DimensionNavProps) {
+  const { lang, t } = useLanguage();
+
   return (
     <div className="space-y-2">
       <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-4">
-        Dimensions
+        {t('sidebar.dimensions')}
       </h3>
 
       <div className="flex gap-3">
@@ -78,7 +82,7 @@ export function DimensionNav({
                   {isComplete && (
                     <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0 text-emerald-600" />
                   )}
-                  <span className="text-xs font-medium truncate">{dimensionName}</span>
+                  <span className="text-xs font-medium truncate">{localizeDimension(dimensionName, lang)}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Progress value={progress} className="flex-1 h-1" />
