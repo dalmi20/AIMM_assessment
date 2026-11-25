@@ -11,6 +11,11 @@ export interface Question {
   skipNextIf?: number[];
   skipExempt?: boolean;
   lockOnSkip?: boolean;
+  // Question conservée dans le fichier mais masquée (équivalent d'un commentaire)
+  hidden?: boolean;
+  // Question affichée seulement si la réponse à un autre indicateur de la même dimension
+  // fait partie de `options` (index des réponses) ; sinon elle est masquée et remplie automatiquement
+  showIf?: { indicator: string; options: number[] };
 }
 
 export interface Answer {
@@ -56,11 +61,12 @@ export function useQuestionnaire() {
     return Array.from(uniqueRoles).sort();
   }, []);
 
-  // Dimensions masquées pour tout le monde
+  // Processus « Suivi de production » : dimensions non concernées, masquées pour tout le monde
   const GLOBALLY_EXCLUDED_DIMENSIONS = new Set([
     'Marché/technologie',
     'Coûts / Finances',
-    'Données de produits',
+    // Masquée (conservée dans questionnaire.json) : remplacée par la nouvelle version de « Gestion des connaissances »
+    'Ingénierie des connaissances',
   ]);
 
   // Filter questions based on selected role and excluded dimensions
@@ -70,7 +76,8 @@ export function useQuestionnaire() {
       (q: Question) =>
         (q.role === selectedRole ||
           q.role === 'Tous les acteurs impliqués dans la collaboration') &&
-        !GLOBALLY_EXCLUDED_DIMENSIONS.has(q.dimension)
+        !GLOBALLY_EXCLUDED_DIMENSIONS.has(q.dimension) &&
+        !q.hidden
     );
   }, [selectedRole]);
 
@@ -188,6 +195,13 @@ export function useQuestionnaire() {
         (q) => q.dimension === question.dimension && q.indicator === question.indicator && q.question === question.question
       );
       if (idx <= 0) return false;
+      if (question.showIf) {
+        const cond = question.showIf;
+        const condAnswer = answers.find(
+          (a) => a.dimension === question.dimension && a.indicator === cond.indicator
+        );
+        if (condAnswer && !cond.options.includes(condAnswer.selectedOption)) return true;
+      }
       const prevQ = allFiltered[idx - 1];
       if (!prevQ.skipNextIf) return false;
       const prevAnswer = answers.find(

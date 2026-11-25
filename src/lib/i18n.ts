@@ -4,7 +4,7 @@ export const LANGUAGES: Language[] = ['fr', 'en'];
 
 const fr = {
   'app.title': 'Grille de Maturité',
-  'app.subtitle': 'Collaboration Logistique',
+  'app.subtitle': 'Suivi de Production',
   'lang.label': 'Langue',
 
   'header.title': 'Questionnaire',
@@ -90,7 +90,7 @@ export type TranslationKey = keyof typeof fr;
 
 const en: Record<TranslationKey, string> = {
   'app.title': 'Maturity Grid',
-  'app.subtitle': 'Logistics Collaboration',
+  'app.subtitle': 'Production Monitoring',
   'lang.label': 'Language',
 
   'header.title': 'Questionnaire',

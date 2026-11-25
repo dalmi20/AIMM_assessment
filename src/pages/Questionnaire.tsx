@@ -30,7 +30,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { generatePDF } from '@/lib/pdfExport';
-import { companyLabel } from '@/lib/utils';
+import { COMPANY_NAMES, companyLabel } from '@/lib/utils';
 import { uploadJsonToDrive } from '@/lib/googleDrive';
 
 export default function Questionnaire() {
@@ -194,8 +194,8 @@ export default function Questionnaire() {
     (a) => a.dimension === currentDimensionName
   ).length;
 
-  const partnerCompany = userInfo.company === 'Company A' ? 'Company B' : 'Company A';
-  const userCompany = companyLabel(userInfo.company);
+  const partnerCompany = COMPANY_NAMES[userInfo.company === 'Company A' ? 'Company B' : 'Company A'];
+  const userCompany = userInfo.company ? COMPANY_NAMES[userInfo.company] : '';
   const resolveQuestion = (text: string) =>
     text.replace(/\{PARTNER\}/g, partnerCompany).replace(/\{COMPANY\}/g, userCompany);
 
@@ -344,9 +344,9 @@ export default function Questionnaire() {
                 : undefined;
               const firstAnsweredOption = firstAnswer?.selectedOption;
               const isCultureDimension = currentDimensionName === 'Culture et valeurs Organisationnels';
-              const NO_SKIP_DIMENSIONS = ['Définition des processus métiers', 'Compétences', 'Engagement'];
+              const NO_SKIP_DIMENSIONS = ['Définition des processus métiers', 'Compétences', 'Engagement', 'Données de produits'];
               const isSkipExemptDimension = NO_SKIP_DIMENSIONS.includes(currentDimensionName);
-              const HORS_PERIMETRE_SKIP_DIMS = ['Contrat de partenariat', 'Données de produits'];
+              const HORS_PERIMETRE_SKIP_DIMS = ['Contrat de partenariat'];
               const isHorsPerimetreSkipDimension = HORS_PERIMETRE_SKIP_DIMS.includes(currentDimensionName);
               const isFirstOptionSelected = firstAnsweredOption === 0;
               const isHorsPerimetreSelected = firstQuestion !== undefined && firstAnsweredOption === firstQuestion.options.length - 1;
@@ -422,6 +422,26 @@ export default function Questionnaire() {
                               removeAnswersForQuestions(remainingQuestions);
                             }
                           }
+
+                          // showIf : questions de la dimension qui dépendent de cette réponse
+                          currentDimensionQuestions
+                            .filter((q) => q.showIf?.indicator === question.indicator)
+                            .forEach((q) => {
+                              const allowed = q.showIf!.options;
+                              if (allowed.includes(optionIndex)) {
+                                // Condition remplie : on efface seulement une réponse remplie automatiquement
+                                const prev = getAnswer(q.dimension, q.indicator, q.question);
+                                const prevAllowed = getAnswer(question.dimension, question.indicator, question.question);
+                                if (prev && prevAllowed && !allowed.includes(prevAllowed.selectedOption)) {
+                                  removeAnswersForQuestions([q]);
+                                }
+                              } else {
+                                // Condition non remplie : « Hors de mon périmètre » suit, sinon première option
+                                const isHorsPerimetre = optionIndex === question.options.length - 1;
+                                const auto = isHorsPerimetre ? q.options.length - 1 : 0;
+                                answerQuestion(q.dimension, q.indicator, q.question, auto, q.options[auto]);
+                              }
+                            });
 
                           // skipNextIf logic
                           if (question.skipNextIf) {

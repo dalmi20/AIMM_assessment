@@ -24,23 +24,21 @@ type JobTitle = { title: string; company: 'Company A' | 'Company B'; role: 'stra
 
 // Liste des postes par entreprise avec type de rôle
 const INITIAL_jobTitles: JobTitle[] = [
-  { title: "Chargé d'affaire", company: 'Company A', role: 'operationnel' },
-  { title: "Chargé d'affaire (binôme)", company: 'Company B', role: 'operationnel' },
-  { title: 'Chef de projet', company: 'Company B', role: 'strategique' },
-  { title: 'Chef de projet', company: 'Company A', role: 'strategique' },
+  { title: "Chargé d'affaires", company: 'Company A', role: 'operationnel' },
+  { title: "Chargé d'affaires", company: 'Company B', role: 'operationnel' },
   { title: 'Contrôleur FAT Élec', company: 'Company A', role: 'operationnel' },
   { title: 'Contrôleur FAT Méca', company: 'Company A', role: 'operationnel' },
   { title: 'Contrôleur Méca', company: 'Company B', role: 'operationnel' },
-  { title: 'Approvisionneur', company: 'Company A', role: 'operationnel' },
+  { title: 'Responsable de contrôle opérationnel', company: 'Company A', role: 'strategique' },
+  { title: 'Responsable de contrôle opérationnel', company: 'Company B', role: 'strategique' },
+  { title: 'Chef de projet', company: 'Company A', role: 'strategique' },
+  { title: 'Chef de projet', company: 'Company B', role: 'strategique' },
+  { title: "Assistant chargé d'affaires", company: 'Company A', role: 'operationnel' },
+  { title: "Assistant chargé d'affaires", company: 'Company B', role: 'operationnel' },
+  { title: 'Responsable de production', company: 'Company A', role: 'strategique' },
+  { title: 'Responsable de production', company: 'Company B', role: 'strategique' },
   { title: "Responsable d'achat", company: 'Company A', role: 'strategique' },
   { title: "Responsable d'achat", company: 'Company B', role: 'strategique' },
-  { title: 'Planificateur', company: 'Company A', role: 'operationnel' },
-  { title: 'Responsable de contrôle opérationnel', company: 'Company B', role: 'strategique' },
-  { title: 'Responsable de contrôle opérationnel', company: 'Company A', role: 'strategique' },
-  { title: 'Responsable Moyens & Outillages - Qualité & Sécurité', company: 'Company B', role: 'strategique' },
-  { title: "Assistant de chargé d'affaire (binôme côté production)", company: 'Company B', role: 'operationnel' },
-  { title: 'Agent de logistique', company: 'Company B', role: 'operationnel' },
-  { title: 'Assistant de responsable production (ARP)', company: 'Company B', role: 'operationnel' },
 ];
 
 // Titres (français ou anglais) donnant accès aux questions stratégiques
@@ -149,8 +147,12 @@ export function RoleSelector({
                   : 'border-border bg-card hover:border-primary/50 hover:bg-primary/5'
               }`}
             >
-              <div className="h-16 w-48 flex flex-col items-center justify-center">
-                <span className="text-lg font-bold text-foreground">Company A</span>
+              <div className="h-14 w-full max-w-48 flex items-center justify-center">
+                <img
+                  src="/AIMM_assessment/logo-prodeval.png"
+                  alt="Company A"
+                  className="h-full w-full object-contain"
+                />
               </div>
               {userInfo.company === 'Company A' && (
                 <CheckCircle2 className="w-4 h-4 text-primary absolute top-2 right-2" />
@@ -171,8 +173,12 @@ export function RoleSelector({
                   : 'border-border bg-card hover:border-primary/50 hover:bg-primary/5'
               }`}
             >
-              <div className="h-16 w-48 flex flex-col items-center justify-center">
-                <span className="text-lg font-bold text-foreground">Company B</span>
+              <div className="h-14 w-full max-w-48 flex items-center justify-center">
+                <img
+                  src="/AIMM_assessment/logo-aventech.png"
+                  alt="Company B"
+                  className="h-full w-full object-contain"
+                />
               </div>
               {userInfo.company === 'Company B' && (
                 <CheckCircle2 className="w-4 h-4 text-primary absolute top-2 right-2" />

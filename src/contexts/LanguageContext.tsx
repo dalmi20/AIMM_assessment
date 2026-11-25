@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { LANGUAGES, translate } from "@/lib/i18n";
+import { translate } from "@/lib/i18n";
 import type { Language, TranslationKey, TranslationVars } from "@/lib/i18n";
 
 interface LanguageContextType {
@@ -19,16 +19,11 @@ export function LanguageProvider({
   children,
   defaultLanguage = "fr",
 }: LanguageProviderProps) {
-  const [lang, setLang] = useState<Language>(() => {
-    const stored = localStorage.getItem("language");
-    return LANGUAGES.includes(stored as Language)
-      ? (stored as Language)
-      : defaultLanguage;
-  });
+  // L'application s'ouvre toujours en français ; le choix de langue ne vaut que pour la session en cours
+  const [lang, setLang] = useState<Language>(defaultLanguage);
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem("language", lang);
   }, [lang]);
 
   const t = useCallback(

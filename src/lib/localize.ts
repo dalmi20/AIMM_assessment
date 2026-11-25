@@ -21,22 +21,15 @@ const DIMENSIONS_EN = new Map(
 const ROLES_EN = new Map(questionsFr.map((q, i) => [q.role, questionsEn[i].role]));
 
 const JOB_TITLES_EN: Record<string, string> = {
-  "Chargé d'affaire": 'Business manager',
-  "Chargé d'affaire (binôme)": 'Business manager (counterpart)',
-  'Chef de projet': 'Project manager',
+  "Chargé d'affaires": 'Business manager',
   'Contrôleur FAT Élec': 'FAT inspector (Electrical)',
   'Contrôleur FAT Méca': 'FAT inspector (Mechanical)',
   'Contrôleur Méca': 'Mechanical inspector',
-  'Approvisionneur': 'Supply coordinator',
-  "Responsable d'achat": 'Purchasing manager',
-  'Planificateur': 'Planner',
   'Responsable de contrôle opérationnel': 'Operational control manager',
-  'Responsable Moyens & Outillages - Qualité & Sécurité':
-    'Equipment & Tooling Manager - Quality & Safety',
-  "Assistant de chargé d'affaire (binôme côté production)":
-    'Business manager assistant (production-side counterpart)',
-  'Agent de logistique': 'Logistics officer',
-  'Assistant de responsable production (ARP)': 'Production manager assistant (ARP)',
+  'Chef de projet': 'Project manager',
+  "Assistant chargé d'affaires": 'Business manager assistant',
+  'Responsable de production': 'Production manager',
+  "Responsable d'achat": 'Purchasing manager',
 };
 
 export function localizeQuestion<T extends QuestionKey & { options: string[] }>(

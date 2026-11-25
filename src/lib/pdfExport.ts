@@ -225,7 +225,7 @@ export function generatePDFBase64(data: ExportData): string {
   doc.text('Grille de Maturité', 20, 25);
   doc.setFontSize(12);
   doc.setFont('helvetica', 'normal');
-  doc.text('Collaboration Logistique', 20, 33);
+  doc.text('Suivi de Production', 20, 33);
 
   yPosition = 50;
   doc.setTextColor(textColor[0], textColor[1], textColor[2]);
