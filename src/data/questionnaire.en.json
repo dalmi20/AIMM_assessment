@@ -774,7 +774,7 @@
   {
     "dimension": "Product data",
     "indicator": "Access method",
-    "question": "How does {PARTNER} access product data?",
+    "question": "How do you access the product data provided by {PARTNER}?",
     "options": [
       "On request only",
       "Ad hoc access: access granted occasionally, at specific times or for specific needs.",

@@ -133,6 +133,7 @@
   },
   {
     "dimension": "Coûts / Finances",
+    "hidden": true,
     "indicator": "% projets collaboratifs avec coûts partagés explicitement",
     "question": "Les coûts des (projets/affaires) communs sont-ils clairement définis et partagés?",
     "options": [
@@ -775,7 +776,7 @@
   {
     "dimension": "Données de produits",
     "indicator": "Mode d'accès",
-    "question": "Comment {PARTNER} accède-t-il aux données produit ?",
+    "question": "Comment accédez-vous aux données produit fournies par {PARTNER} ?",
     "options": [
       "Sur demande uniquement",
       "Accès ponctuel : accès accordé de manière occasionnelle, à des moments précis ou pour des besoins spécifiques.",

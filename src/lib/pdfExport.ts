@@ -14,6 +14,15 @@ interface ExportData {
   completionPercentage: number;
 }
 
+type RGB = [number, number, number];
+
+// Couleurs du PDF selon l'entreprise : vert pour Company A (Prodeval), rouge clair pour Company B (Aventech)
+function pdfColors(company: string | null | undefined): { primary: RGB; light: RGB } {
+  return company === 'Company B'
+    ? { primary: [163, 45, 45], light: [252, 235, 235] } // #a32d2d / #fcebeb
+    : { primary: [15, 110, 86], light: [225, 245, 238] }; // #0f6e56 / #e1f5ee
+}
+
 export function generatePDF(data: ExportData, lang: Language = 'fr'): void {
   const t = (key: TranslationKey, vars?: TranslationVars) => translate(lang, key, vars);
   const answers = data.answers.map((answer) => localizeAnswer(answer, lang));
@@ -23,10 +32,10 @@ export function generatePDF(data: ExportData, lang: Language = 'fr'): void {
   let yPosition = 20;
 
   // Couleurs
-  const primaryColor: [number, number, number] = [66, 133, 244]; // Bleu
+  const primaryColor: RGB = pdfColors(data.userInfo.company).primary;
   const accentColor: [number, number, number] = [244, 67, 54]; // Rouge
   const textColor: [number, number, number] = [33, 33, 33]; // Gris foncé
-  const lightGray: [number, number, number] = [240, 240, 240]; // Gris clair
+  const lightGray: RGB = pdfColors(data.userInfo.company).light;
 
   // En-tête
   doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
@@ -212,9 +221,9 @@ export function generatePDF(data: ExportData, lang: Language = 'fr'): void {
 export function generatePDFBase64(data: ExportData): string {
   const doc = new jsPDF();
   const pageWidth = doc.internal.pageSize.getWidth();
-  const primaryColor: [number, number, number] = [66, 133, 244];
+  const primaryColor: RGB = pdfColors(data.userInfo.company).primary;
   const textColor: [number, number, number] = [33, 33, 33];
-  const lightGray: [number, number, number] = [240, 240, 240];
+  const lightGray: RGB = pdfColors(data.userInfo.company).light;
   let yPosition = 20;
 
   doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);

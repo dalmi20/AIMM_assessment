@@ -72,6 +72,13 @@ export default function Questionnaire() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentDimensionIndex]);
 
+  // Couleurs du site selon l'entreprise : vert pour Company A (Prodeval), rouge clair pour Company B (Aventech)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (userInfo.company) root.dataset.company = userInfo.company;
+    else delete root.dataset.company;
+  }, [userInfo.company]);
+
   // Reset sidebar on larger screens
   useEffect(() => {
     const handleResize = () => {
@@ -326,11 +333,11 @@ export default function Questionnaire() {
 
             {/* Dimension Definition Card */}
             {dimensionDefinition && (
-              <Card className="mb-6 p-5 bg-blue-50/60 border-blue-200">
-                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">
+              <Card className="mb-6 p-5 bg-brand-50/60 border-brand-200">
+                <p className="text-xs font-semibold text-brand-800 uppercase tracking-wide mb-1">
                   {t('dimension.definition')}
                 </p>
-                <p className="text-sm text-blue-900">
+                <p className="text-sm text-brand-800">
                   {dimensionDefinition}
                 </p>
               </Card>
@@ -344,7 +351,7 @@ export default function Questionnaire() {
                 : undefined;
               const firstAnsweredOption = firstAnswer?.selectedOption;
               const isCultureDimension = currentDimensionName === 'Culture et valeurs Organisationnels';
-              const NO_SKIP_DIMENSIONS = ['Définition des processus métiers', 'Compétences', 'Engagement', 'Données de produits'];
+              const NO_SKIP_DIMENSIONS = ['Définition des processus métiers', 'Compétences', 'Engagement', 'Données de produits', 'Coûts / Finances'];
               const isSkipExemptDimension = NO_SKIP_DIMENSIONS.includes(currentDimensionName);
               const HORS_PERIMETRE_SKIP_DIMS = ['Contrat de partenariat'];
               const isHorsPerimetreSkipDimension = HORS_PERIMETRE_SKIP_DIMS.includes(currentDimensionName);
@@ -532,7 +539,7 @@ export default function Questionnaire() {
                 <Button
                   onClick={handleSendByEmail}
                   disabled={isSending}
-                  className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white"
+                  className="w-full gap-2 bg-brand-800 hover:bg-brand-600 text-white"
                   size="lg"
                 >
                   <Mail className="w-5 h-5" />
