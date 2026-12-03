@@ -4,7 +4,7 @@ export const LANGUAGES: Language[] = ['fr', 'en'];
 
 const fr = {
   'app.title': 'Grille de Maturité',
-  'app.subtitle': 'Suivi de Production',
+  'app.subtitle': 'Collaboration Logistique',
   'lang.label': 'Langue',
 
   'header.title': 'Questionnaire',
@@ -46,22 +46,6 @@ const fr = {
   'common.cancel': 'Annuler',
   'common.add': 'Ajouter',
 
-  'tour.show': 'Voir le guide',
-  'tour.skip': 'Fermer le guide',
-  'tour.previous': 'Précédent',
-  'tour.next': 'Suivant',
-  'tour.finish': 'Terminer',
-  'tour.progress': 'Étape {current} sur {total}',
-  'tour.company.title': '1. Choisissez votre entreprise',
-  'tour.company.text': "Cliquez sur le logo de l'entreprise pour laquelle vous travaillez.",
-  'tour.name.title': '2. Renseignez votre prénom et votre nom',
-  'tour.name.text': 'Ces informations apparaîtront sur le rapport PDF de vos réponses.',
-  'tour.job.title': '3. Choisissez votre poste',
-  'tour.job.text': "Sélectionnez votre poste dans la liste. Les questions posées dépendent de votre poste. Choisissez d'abord votre entreprise pour afficher la liste.",
-  'tour.custom.title': "4. Votre poste n'est pas dans la liste ?",
-  'tour.custom.text': "Cliquez sur « Mon poste n'est pas dans la liste », saisissez l'intitulé de votre poste puis cliquez sur « Ajouter ».",
-  'tour.start.title': '5. Commencez le questionnaire',
-  'tour.start.text': 'Une fois tous les champs remplis, cliquez sur ce bouton pour démarrer.',
   'form.title': 'Vos informations',
   'form.intro':
     'Renseignez votre entreprise, votre prénom et votre nom avant de commencer.',
@@ -106,7 +90,7 @@ export type TranslationKey = keyof typeof fr;
 
 const en: Record<TranslationKey, string> = {
   'app.title': 'Maturity Grid',
-  'app.subtitle': 'Production Monitoring',
+  'app.subtitle': 'Logistics Collaboration',
   'lang.label': 'Language',
 
   'header.title': 'Questionnaire',
@@ -148,22 +132,6 @@ const en: Record<TranslationKey, string> = {
   'common.cancel': 'Cancel',
   'common.add': 'Add',
 
-  'tour.show': 'Show the guide',
-  'tour.skip': 'Close the guide',
-  'tour.previous': 'Previous',
-  'tour.next': 'Next',
-  'tour.finish': 'Finish',
-  'tour.progress': 'Step {current} of {total}',
-  'tour.company.title': '1. Choose your company',
-  'tour.company.text': 'Click the logo of the company you work for.',
-  'tour.name.title': '2. Enter your first and last name',
-  'tour.name.text': 'This information will appear on the PDF report of your answers.',
-  'tour.job.title': '3. Choose your position',
-  'tour.job.text': 'Select your position from the list. The questions you are asked depend on your position. Choose your company first to display the list.',
-  'tour.custom.title': '4. Your position is not in the list?',
-  'tour.custom.text': 'Click “My position is not in the list”, type your job title, then click “Add”.',
-  'tour.start.title': '5. Start the questionnaire',
-  'tour.start.text': 'Once all the fields are filled in, click this button to start.',
   'form.title': 'Your details',
   'form.intro':
     'Enter your company, first name and last name before you start.',

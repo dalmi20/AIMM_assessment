@@ -1,6 +1,6 @@
 {
   "meta": {
-    "titre": "AIMM Assessment — Questionnaire Grille de Maturité Suivi de Production",
+    "titre": "AIMM Assessment — Questionnaire Grille de Maturité Logistique",
     "entreprises": ["Company A", "Company B"],
     "total_questions_json": 65,
     "total_questions_affichees_max": 55,
@@ -10,7 +10,7 @@
   "regles_globales": {
     "placeholder_partenaire": {
       "description": "Le mot {PARTNER} dans les questions et options est remplacé dynamiquement à l'affichage",
-      "logique": "Si l'utilisateur travaille chez Company A (Prodeval) → {PARTNER} = Aventech. Si Company B (Aventech) → {PARTNER} = Prodeval",
+      "logique": "Si l'utilisateur travaille chez Company A → {PARTNER} = COMPANY B. Si Company B → {PARTNER} = COMPANY A",
       "champs_concernes": ["question", "options"]
     },
     "option_hors_perimetre": {
@@ -18,10 +18,11 @@
       "position": "Toujours la dernière option"
     },
     "dimensions_masquees_tous_roles": {
-      "description": "Processus « Suivi de production » : ces dimensions ne sont JAMAIS affichées, quel que soit le rôle",
+      "description": "Ces dimensions ne sont JAMAIS affichées, quel que soit le rôle",
       "dimensions": [
         "Marché/technologie",
-        "Coûts / Finances"
+        "Coûts / Finances",
+        "Données de produits"
       ]
     }
   },
@@ -92,7 +93,7 @@
         {
           "numero": 1,
           "indicateur": "Existence d'une contrat formalisé",
-          "question": "Existe-t-il un contrat écrite entre les deux entreprises qui définit les responsabilités de chacune d'elle dans le processus de suivi de production ?",
+          "question": "Existe-t-il un contrat écrite entre les deux entreprises qui définit les responsabilités de chacune d'elle dans le processus de la logistique ?",
           "options_count": 5,
           "role": "Stratégique",
           "declencheur_skip": "option 0 (Non, aucune contrat) OU option 4 (Hors de mon périmètre)"
@@ -108,7 +109,7 @@
         {
           "numero": 3,
           "indicateur": "% activités couverts par les accords",
-          "question": "Quelle part des activités de suivi de production est couverte par ce contrat ?",
+          "question": "Quelle part des activités logistiques est couverte par ce contrat ?",
           "options_count": 5,
           "role": "Stratégique",
           "masquable": true
@@ -321,7 +322,7 @@
         {
           "numero": 1,
           "indicateur": "Existence d'un référentiel partagé des processus",
-          "question": "Existe-t-il un document commun décrivant le processus collaboratif de suivi de production ?",
+          "question": "Existe-t-il un document commun décrivant le processus de logistique collaborative ?",
           "options_count": 6,
           "role": "Tous"
         },
@@ -405,7 +406,7 @@
         {
           "numero": 1,
           "indicateur": "Nombre de KPIs communs définis",
-          "question": "Existe-t-il des indicateurs communs pour piloter le processus de suivi de production ?",
+          "question": "Existe-t-il des indicateurs communs pour suivre le processus de la logistique ?",
           "options_count": 6,
           "role": "Stratégique",
           "declencheur_skip": "option 0 (Aucun)"
@@ -552,7 +553,7 @@
         {
           "numero": 1,
           "indicateur": "Mode de partage",
-          "question": "Comment partagez-vous les données nécessaires dans le processus collaboratif de suivi de production ?",
+          "question": "Comment partagez-vous les données nécessaires dans le processus collaboratif de la logistique ?",
           "options_count": 6,
           "role": "Tous",
           "declencheur_skip": "option 0 (Informel / verbal)"
@@ -698,24 +699,26 @@
   ],
 
   "postes_strategiques_predefinies": [
-    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Company A" },
-    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Company B" },
-    { "titre": "Chef de projet", "entreprise": "Company A" },
     { "titre": "Chef de projet", "entreprise": "Company B" },
-    { "titre": "Responsable de production", "entreprise": "Company A" },
-    { "titre": "Responsable de production", "entreprise": "Company B" },
+    { "titre": "Chef de projet", "entreprise": "Company A" },
     { "titre": "Responsable d'achat", "entreprise": "Company A" },
-    { "titre": "Responsable d'achat", "entreprise": "Company B" }
+    { "titre": "Responsable d'achat", "entreprise": "Company B" },
+    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Company B" },
+    { "titre": "Responsable de contrôle opérationnel", "entreprise": "Company A" },
+    { "titre": "Responsable Moyens & Outillages - Qualité & Sécurité", "entreprise": "Company B" }
   ],
 
   "postes_operationnels_predefinies": [
-    { "titre": "Chargé d'affaires", "entreprise": "Company A" },
-    { "titre": "Chargé d'affaires", "entreprise": "Company B" },
+    { "titre": "Chargé d'affaire", "entreprise": "Company A" },
+    { "titre": "Chargé d'affaire (binôme)", "entreprise": "Company B" },
     { "titre": "Contrôleur FAT Élec", "entreprise": "Company A" },
     { "titre": "Contrôleur FAT Méca", "entreprise": "Company A" },
     { "titre": "Contrôleur Méca", "entreprise": "Company B" },
-    { "titre": "Assistant chargé d'affaires", "entreprise": "Company A" },
-    { "titre": "Assistant chargé d'affaires", "entreprise": "Company B" }
+    { "titre": "Approvisionneur", "entreprise": "Company A" },
+    { "titre": "Planificateur", "entreprise": "Company A" },
+    { "titre": "Assistant de chargé d'affaire (binôme côté production)", "entreprise": "Company B" },
+    { "titre": "Agent de logistique", "entreprise": "Company B" },
+    { "titre": "Assistant de responsable production (ARP)", "entreprise": "Company B" }
   ],
 
   "soumission": {

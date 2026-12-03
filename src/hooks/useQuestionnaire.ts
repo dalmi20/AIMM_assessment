@@ -11,11 +11,6 @@ export interface Question {
   skipNextIf?: number[];
   skipExempt?: boolean;
   lockOnSkip?: boolean;
-  // Question conservée dans le fichier mais masquée (équivalent d'un commentaire)
-  hidden?: boolean;
-  // Question affichée seulement si la réponse à un autre indicateur de la même dimension
-  // fait partie de `options` (index des réponses) ; sinon elle est masquée et remplie automatiquement
-  showIf?: { indicator: string; options: number[] };
 }
 
 export interface Answer {
@@ -40,34 +35,6 @@ export interface QuestionnaireState {
   userInfo: UserInfo;
 }
 
-// Processus « Suivi de production » : dimensions masquées pour tout le monde
-const GLOBALLY_EXCLUDED_DIMENSIONS = new Set([
-  // Masquée (conservée dans questionnaire.json) : remplacée par la nouvelle version de « Gestion des connaissances »
-  'Ingénierie des connaissances',
-]);
-
-// Dimensions posées uniquement à certains postes (quel que soit leur rôle stratégique/opérationnel)
-const JOB_RESTRICTED_DIMENSIONS = new Set(['Marché/technologie', 'Coûts / Finances']);
-const JOBS_WITH_MARKET_AND_COSTS = new Set([
-  "Responsable d'achat",
-  'Chef de projet',
-  "Chargé d'affaires",
-  'Responsable de production',
-]);
-
-// Indicateurs masqués selon l'entreprise du participant (« dimension|indicateur »)
-// Company A (Prodeval) fournit les données produit à Company B (Aventech) : pas de question « Mode d'accès »
-const COMPANY_EXCLUDED_INDICATORS: Record<string, string[]> = {
-  'Company A': ["Données de produits|Mode d'accès"],
-};
-
-// Dimensions masquées selon le poste du participant
-const JOB_EXCLUDED_DIMENSIONS: Record<string, string[]> = {
-  'Contrôleur FAT Élec': ['Données de produits'],
-  'Contrôleur FAT Méca': ['Données de produits'],
-  'Contrôleur Méca': ['Données de produits'],
-};
-
 export function useQuestionnaire() {
   const { lang } = useLanguage();
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
@@ -89,27 +56,23 @@ export function useQuestionnaire() {
     return Array.from(uniqueRoles).sort();
   }, []);
 
-  // Filter questions based on selected role, job title, company and excluded dimensions
+  // Dimensions masquées pour tout le monde
+  const GLOBALLY_EXCLUDED_DIMENSIONS = new Set([
+    'Marché/technologie',
+    'Coûts / Finances',
+    'Données de produits',
+  ]);
+
+  // Filter questions based on selected role and excluded dimensions
   const filteredQuestions = useMemo(() => {
     if (!selectedRole) return [];
-    return questionsData.filter((q: Question) => {
-      if (q.hidden || GLOBALLY_EXCLUDED_DIMENSIONS.has(q.dimension)) return false;
-      if (
-        userInfo.company &&
-        COMPANY_EXCLUDED_INDICATORS[userInfo.company]?.includes(`${q.dimension}|${q.indicator}`)
-      ) {
-        return false;
-      }
-      if (JOB_EXCLUDED_DIMENSIONS[userInfo.jobTitle]?.includes(q.dimension)) return false;
-      if (JOB_RESTRICTED_DIMENSIONS.has(q.dimension)) {
-        return JOBS_WITH_MARKET_AND_COSTS.has(userInfo.jobTitle);
-      }
-      return (
-        q.role === selectedRole ||
-        q.role === 'Tous les acteurs impliqués dans la collaboration'
-      );
-    });
-  }, [selectedRole, userInfo.jobTitle, userInfo.company]);
+    return questionsData.filter(
+      (q: Question) =>
+        (q.role === selectedRole ||
+          q.role === 'Tous les acteurs impliqués dans la collaboration') &&
+        !GLOBALLY_EXCLUDED_DIMENSIONS.has(q.dimension)
+    );
+  }, [selectedRole]);
 
   // Get unique dimensions from filtered questions
   const dimensions = useMemo(() => {
@@ -225,13 +188,6 @@ export function useQuestionnaire() {
         (q) => q.dimension === question.dimension && q.indicator === question.indicator && q.question === question.question
       );
       if (idx <= 0) return false;
-      if (question.showIf) {
-        const cond = question.showIf;
-        const condAnswer = answers.find(
-          (a) => a.dimension === question.dimension && a.indicator === cond.indicator
-        );
-        if (condAnswer && !cond.options.includes(condAnswer.selectedOption)) return true;
-      }
       const prevQ = allFiltered[idx - 1];
       if (!prevQ.skipNextIf) return false;
       const prevAnswer = answers.find(

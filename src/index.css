@@ -43,31 +43,18 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Palette de l'entreprise (valeurs dans :root, changées selon l'entreprise choisie) */
-  --color-brand-50: var(--brand-50);
-  --color-brand-200: var(--brand-200);
-  --color-brand-400: var(--brand-400);
-  --color-brand-600: var(--brand-600);
-  --color-brand-800: var(--brand-800);
 }
 
 :root {
-  /* Palette par défaut et Company A (Prodeval) : 5 verts du plus clair au plus foncé */
-  --brand-50: #e1f5ee;
-  --brand-200: #9fe1cb;
-  --brand-400: #5dcaa5;
-  --brand-600: #1d9e75;
-  --brand-800: #0f6e56;
-  /* Vert foncé pour les boutons et textes : contraste suffisant avec le blanc */
-  --primary: var(--brand-800);
-  --primary-foreground: #ffffff;
-  --sidebar-primary: var(--brand-800);
-  --sidebar-primary-foreground: #ffffff;
-  --chart-1: var(--brand-50);
-  --chart-2: var(--brand-200);
-  --chart-3: var(--brand-400);
-  --chart-4: var(--brand-600);
-  --chart-5: var(--brand-800);
+  --primary: var(--color-blue-700);
+  --primary-foreground: var(--color-blue-50);
+  --sidebar-primary: var(--color-blue-600);
+  --sidebar-primary-foreground: var(--color-blue-50);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
   --radius: 0.65rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.235 0.015 65);
@@ -75,30 +62,30 @@
   --card-foreground: oklch(0.235 0.015 65);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: var(--brand-50);
-  --secondary-foreground: var(--brand-800);
-  --muted: oklch(0.967 0.004 165);
-  --muted-foreground: oklch(0.5 0.016 165);
-  --accent: var(--brand-50);
-  --accent-foreground: var(--brand-800);
+  --secondary: oklch(0.98 0.001 286.375);
+  --secondary-foreground: oklch(0.4 0.015 65);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.141 0.005 285.823);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.01 165);
-  --input: oklch(0.92 0.01 165);
-  --ring: var(--brand-400);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.623 0.214 259.815);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.235 0.015 65);
   --sidebar-accent: oklch(0.967 0.001 286.375);
   --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.01 165);
-  --sidebar-ring: var(--brand-400);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.623 0.214 259.815);
 }
 
 .dark {
-  --primary: var(--brand-400);
-  --primary-foreground: #04342c;
-  --sidebar-primary: var(--brand-400);
-  --sidebar-primary-foreground: #04342c;
+  --primary: var(--color-blue-700);
+  --primary-foreground: var(--color-blue-50);
+  --sidebar-primary: var(--color-blue-500);
+  --sidebar-primary-foreground: var(--color-blue-50);
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.85 0.005 65);
   --card: oklch(0.21 0.006 285.885);
@@ -115,28 +102,18 @@
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: var(--brand-600);
-  --chart-1: var(--brand-50);
-  --chart-2: var(--brand-200);
-  --chart-3: var(--brand-400);
-  --chart-4: var(--brand-600);
-  --chart-5: var(--brand-800);
+  --ring: oklch(0.488 0.243 264.376);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.85 0.005 65);
   --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground:  oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: var(--brand-600);
-}
-
-/* Company B (Aventech) : 5 rouges clairs du plus clair au plus foncé.
-   L'attribut data-company est posé sur <html> par la page du questionnaire. */
-:root[data-company="Company B"] {
-  --brand-50: #fcebeb;
-  --brand-200: #f7c1c1;
-  --brand-400: #f09595;
-  --brand-600: #e24b4a;
-  --brand-800: #a32d2d;
+  --sidebar-ring: oklch(0.488 0.243 264.376);
 }
 
 @layer base {

@@ -2,7 +2,7 @@
   {
     "dimension": "Contrat de partenariat",
     "indicator": "Existence d'une contrat formalisé",
-    "question": "Existe-t-il un contrat écrite entre les deux entreprises qui definit les responsabilités de chacune d'elle dans le processus de suivi de production ?",
+    "question": "Existe-t-il un contrat écrite entre les deux entreprises qui definit les responsabilités de chacune d'elle dans le processus de la logistique ?",
     "options": [
       "Non, aucune contrat",
       "Oui, mais accords verbaux uniquement",
@@ -30,7 +30,7 @@
   {
     "dimension": "Contrat de partenariat",
     "indicator": "% activités couverts par les accords",
-    "question": "Quelle part des activités de suivi de production est couverte par ce contrat ?",
+    "question": "Quelle part des activités logistiques est couverte par ce contrat ?",
     "options": [
       "Aucun ",
       "Moins de la moitié ",
@@ -86,10 +86,11 @@
     "role": "Stratégique: un responsable de service, chef de projet",
     "definition": "Formaliser un accord officiel entre partenaires précisant les conditions de service, le niveau de qualité attendu et les responsabilités de chaque partie."
   },
+  
   {
     "dimension": "Marché/technologie",
     "indicator": "Fréquence de veille partagée",
-    "question": "Prodeval / Aventech échangent-ils régulièrement sur le marché de biogaz ou/et la technologie associée?",
+    "question": "Company A / Company B échangent-ils régulièrement sur le marché de biogaz ou/et la technologie associée?",
     "options": [
       "Jamais",
       "Annuellement",
@@ -104,7 +105,7 @@
   {
     "dimension": "Marché/technologie",
     "indicator": "% décisions marché/tech avec participation du partenaire",
-    "question": "Prodeval / Aventech participe-t-il dans la procédure de prise de décisions stratégiques concernant le marché de biogaz ou la technologie associée ?",
+    "question": "Company A / Company B participe-t-il dans la procédure de prise de décisions stratégiques concernant le marché de biogaz ou la technologie associée ?",
     "options": [
       "Pas du tout",
       "Occasionnellement",
@@ -133,7 +134,6 @@
   },
   {
     "dimension": "Coûts / Finances",
-    "hidden": true,
     "indicator": "% projets collaboratifs avec coûts partagés explicitement",
     "question": "Les coûts des (projets/affaires) communs sont-ils clairement définis et partagés?",
     "options": [
@@ -223,6 +223,7 @@
     "role": "Stratégique: un responsable de service, chef de projet",
     "definition": "Favoriser l'acceptation et le respect des méthodes de travail, de la culture et des valeurs propres à chaque partenaire."
   },
+  
   {
     "dimension": "Compétences",
     "indicator": "% compétences clés identifiées / cartographiées",
@@ -374,7 +375,7 @@
   {
     "dimension": "Définition des processus métiers",
     "indicator": "Existence d'un référentiel partagé des processus",
-    "question": "Existe-t-il un document commun décrivant le processus collaboratif de suivi de production ?",
+    "question": "Existe-t-il un document commun décrivant le processus de logistique collaborative ?",
     "options": [
       "Non, aucun référentiel",
       "Processus individuels uniquement",
@@ -434,7 +435,7 @@
   {
     "dimension": "Exécution des processus métiers",
     "indicator": "% d'activités exécutées selon le planning convenu",
-    "question": "Les activités (ex : lancement de fabrication, assemblage, contrôles FAT) sont-elles réalisées selon le planning prévu (le schéma industriel) ?",
+    "question": "Les activités (ex: réception de matériel, envoi de commandes) sont-elles réalisées selon le planning prévu (le schéma industriel) ?",
     "options": [
       "Rarement",
       "Parfois",
@@ -493,7 +494,7 @@
   {
     "dimension": "Pilotage des processus métiers",
     "indicator": "Nombre de KPIs communs définis",
-    "question": "Existe-t-il des indicateurs communs pour piloter le processus de suivi de production ?",
+    "question": "Existe-t-il des indicateurs communs pour suivre le processus de la logistique ?",
     "options": [
       "Aucun",
       "Peu (1-3)",
@@ -628,7 +629,7 @@
   {
     "dimension": "Gestion des incidents et risques",
     "indicator": "% incidents gérés conjointement selon procédure",
-    "question": "Les incidents (ex: non-conformité, des retards d'arrivée des sous-ensembles à la ligne d'assemblage, sécurité dans la ligne d'assemblage) sont-ils gérés conjointement ?",
+    "question": "Les incidents (ex: non-conformité, des retards de livraison, sécurité dans la ligne d'assemblage) sont-ils gérés conjointement ?",
     "options": [
       "Jamais – Les incidents sont gérés individuellement par chaque organisation.",
       "Rarement – Une gestion conjointe existe mais reste exceptionnelle.",
@@ -687,7 +688,7 @@
   {
     "dimension": "Donnée de processus",
     "indicator": "Mode de partage",
-    "question": "Comment partagez-vous les données nécessaires dans le  processus collaboratif de suivi de production ?",
+    "question": "Comment partagez-vous les données nécessaires dans le  processus  collaboratif de la logistique ?",
     "options": [
       "Informel (verbal)",
       "Partage manuel structuré (emails)",
@@ -759,7 +760,6 @@
   },
   {
     "dimension": "Données de produits",
-    "hidden": true,
     "indicator": "Taux de partage des données produit",
     "question": "Les données produit sont-elles accessibles à {PARTNER} ?",
     "options": [
@@ -776,7 +776,7 @@
   {
     "dimension": "Données de produits",
     "indicator": "Mode d'accès",
-    "question": "Comment accédez-vous aux données produit fournies par {PARTNER} ?",
+    "question": "Comment {PARTNER} accède-t-il aux données produit ?",
     "options": [
       "Sur demande uniquement",
       "Accès ponctuel : accès accordé de manière occasionnelle, à des moments précis ou pour des besoins spécifiques.",
@@ -803,7 +803,6 @@
   },
   {
     "dimension": "Données de produits",
-    "showIf": { "indicator": "Existence d'une source commune", "options": [1, 2, 3] },
     "indicator": "Taux d'unicité",
     "question": "Les données produit sont-elles cohérentes et sans doublons (version de données) ?",
     "options": [
@@ -819,7 +818,6 @@
   },
   {
     "dimension": "Données de produits",
-    "showIf": { "indicator": "Existence d'une source commune", "options": [1, 2, 3] },
     "indicator": "Délai de diffusion des modifications",
     "question": "Quel est le délai de diffusion de modifications des données produit chez {PARTNER} ?",
     "options": [
@@ -895,7 +893,6 @@
   },
   {
     "dimension": "Gestion des connaissances",
-    "hidden": true,
     "indicator": "Taux de perte de savoir (% connaissances critiques perdues)",
     "question": "Perdez-vous des connaissances importantes (départs, turnover) ?\n(par exemple: un expert part, et personne ne sait comment fonctionne une étape clé du processus)",
     "options": [
@@ -911,22 +908,7 @@
   },
   {
     "dimension": "Gestion des connaissances",
-    "indicator": "Niveau de formalisation et de structuration des connaissances",
-    "question": "Les connaissances clés pour la collaboration sont-elles documentées et organisées ?\n(par exemple : des procédures expliquant une tâche étape par étape, classées par activité ou par processus sur le SharePoint)",
-    "options": [
-      "Non documentées",
-      "Partiellement documentées, peu organisées",
-      "Majoritairement documentées et classées par catégories",
-      "Largement documentées avec une structure claire",
-      "Totalement documentées selon un modèle formel",
-      "Hors de mon périmètre"
-    ],
-    "role": "Tous les acteurs impliqués dans la collaboration",
-    "definition": "Mettre en place des pratiques pour capter, stocker, partager et mettre à jour les connaissances entre partenaires."
-  },
-  {
-    "dimension": "Gestion des connaissances",
-    "indicator": "Existence d'espaces de stockage partagés des connaissances",
+    "indicator": "Existence d'espaces de stockage (plateformes disponibles)",
     "question": "Existe-t-il un espace commun pour stocker les connaissances ?\n(par exemple: un dossier partagé)",
     "options": [
       "Aucun espace commun",
@@ -941,8 +923,8 @@
   },
   {
     "dimension": "Gestion des connaissances",
-    "indicator": "Taux de mise à jour et de contribution aux connaissances",
-    "question": "De nouvelles connaissances sont-elles ajoutées ou mises à jour régulièrement ?\n(par exemple: après un problème, une nouvelle procédure est documentée)",
+    "indicator": "Taux d'alimentation (fréquence d'ajout)",
+    "question": "De nouvelles connaissances sont-elles ajoutées régulièrement ?\n(par exemple: après un problème, une nouvelle procédure est documentée)",
     "options": [
       "Jamais",
       "Annuellement",
@@ -956,7 +938,6 @@
   },
   {
     "dimension": "Gestion des connaissances",
-    "hidden": true,
     "indicator": "Indice d'apprentissage continu (nb améliorations issues)",
     "question": "La capitalisation des connaissances permet-elle des améliorations concrètes ?\n(par exemple: moins d'erreurs, moins de retards, meilleure coordination entre équipes)",
     "options": [
@@ -972,24 +953,8 @@
   },
   {
     "dimension": "Gestion des connaissances",
-    "hidden": true,
     "indicator": "Intégration au quotidien (% décisions/actions utilisant le savoir)",
     "question": "Les connaissances capitalisées sont-elles utilisées au quotidien ?\n(par exemple: les opérateurs consultent les procédures avant d'exécuter une tâche.)",
-    "options": [
-      "Jamais",
-      "Rarement",
-      "Parfois",
-      "Souvent",
-      "Systématiquement",
-      "Hors de mon périmètre"
-    ],
-    "role": "Tous les acteurs impliqués dans la collaboration",
-    "definition": "Mettre en place des pratiques pour capter, stocker, partager et mettre à jour les connaissances entre partenaires."
-  },
-  {
-    "dimension": "Gestion des connaissances",
-    "indicator": "Réutilisation des connaissances et intégration aux activités quotidiennes",
-    "question": "Les connaissances documentées sont-elles réutilisées et intégrées aux activités quotidiennes ?\n(par exemple : un guide existant est repris sans tout refaire, les opérateurs consultent les procédures avant d'exécuter une tâche)",
     "options": [
       "Jamais",
       "Rarement",

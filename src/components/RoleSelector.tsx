@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { OnboardingTour, type TourStep } from '@/components/OnboardingTour';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-import { CheckCircle2, Users, Briefcase, Building2, User, PlusCircle, HelpCircle } from 'lucide-react';
+import { CheckCircle2, Users, Briefcase, Building2, User, PlusCircle } from 'lucide-react';
 import type { UserInfo } from '@/hooks/useQuestionnaire';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { TranslationKey } from '@/lib/i18n';
@@ -25,30 +24,23 @@ type JobTitle = { title: string; company: 'Company A' | 'Company B'; role: 'stra
 
 // Liste des postes par entreprise avec type de rôle
 const INITIAL_jobTitles: JobTitle[] = [
-  { title: "Chargé d'affaires", company: 'Company A', role: 'operationnel' },
-  { title: "Chargé d'affaires", company: 'Company B', role: 'operationnel' },
+  { title: "Chargé d'affaire", company: 'Company A', role: 'operationnel' },
+  { title: "Chargé d'affaire (binôme)", company: 'Company B', role: 'operationnel' },
+  { title: 'Chef de projet', company: 'Company B', role: 'strategique' },
+  { title: 'Chef de projet', company: 'Company A', role: 'strategique' },
   { title: 'Contrôleur FAT Élec', company: 'Company A', role: 'operationnel' },
   { title: 'Contrôleur FAT Méca', company: 'Company A', role: 'operationnel' },
   { title: 'Contrôleur Méca', company: 'Company B', role: 'operationnel' },
-  { title: 'Responsable de contrôle opérationnel', company: 'Company A', role: 'strategique' },
-  { title: 'Responsable de contrôle opérationnel', company: 'Company B', role: 'strategique' },
-  { title: 'Chef de projet', company: 'Company A', role: 'strategique' },
-  { title: 'Chef de projet', company: 'Company B', role: 'strategique' },
-  { title: "Assistant chargé d'affaires", company: 'Company A', role: 'operationnel' },
-  { title: "Assistant chargé d'affaires", company: 'Company B', role: 'operationnel' },
-  { title: 'Responsable de production', company: 'Company A', role: 'strategique' },
-  { title: 'Responsable de production', company: 'Company B', role: 'strategique' },
+  { title: 'Approvisionneur', company: 'Company A', role: 'operationnel' },
   { title: "Responsable d'achat", company: 'Company A', role: 'strategique' },
   { title: "Responsable d'achat", company: 'Company B', role: 'strategique' },
-];
-
-// Étapes du guide affiché à l'arrivée sur la page (cibles : attributs data-tour du formulaire)
-const TOUR_STEPS: TourStep[] = [
-  { targets: ['company'], title: 'tour.company.title', text: 'tour.company.text' },
-  { targets: ['name'], title: 'tour.name.title', text: 'tour.name.text' },
-  { targets: ['job-select'], title: 'tour.job.title', text: 'tour.job.text' },
-  { targets: ['job-custom', 'job'], title: 'tour.custom.title', text: 'tour.custom.text' },
-  { targets: ['start'], title: 'tour.start.title', text: 'tour.start.text' },
+  { title: 'Planificateur', company: 'Company A', role: 'operationnel' },
+  { title: 'Responsable de contrôle opérationnel', company: 'Company B', role: 'strategique' },
+  { title: 'Responsable de contrôle opérationnel', company: 'Company A', role: 'strategique' },
+  { title: 'Responsable Moyens & Outillages - Qualité & Sécurité', company: 'Company B', role: 'strategique' },
+  { title: "Assistant de chargé d'affaire (binôme côté production)", company: 'Company B', role: 'operationnel' },
+  { title: 'Agent de logistique', company: 'Company B', role: 'operationnel' },
+  { title: 'Assistant de responsable production (ARP)', company: 'Company B', role: 'operationnel' },
 ];
 
 // Titres (français ou anglais) donnant accès aux questions stratégiques
@@ -75,9 +67,6 @@ export function RoleSelector({
     }
   });
   const [showCustomInput, setShowCustomInput] = useState(false);
-  // Le guide s'ouvre automatiquement à chaque arrivée sur le site
-  const [showTour, setShowTour] = useState(true);
-  const closeTour = () => setShowTour(false);
   const [customJobTitle, setCustomJobTitle] = useState('');
 
   // Map role names to display names and descriptions
@@ -126,28 +115,21 @@ export function RoleSelector({
 
   return (
     <div className="w-full space-y-10">
-      {showTour && <OnboardingTour steps={TOUR_STEPS} onClose={closeTour} />}
 
       {/* ── Section 1 : Informations personnelles ── */}
       <div>
         <div className="mb-6">
-          <div className="flex items-center justify-between gap-3 mb-1">
-            <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-              <User className="w-6 h-6 text-primary" />
-              {t('form.title')}
-            </h2>
-            <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => setShowTour(true)}>
-              <HelpCircle className="w-4 h-4" />
-              {t('tour.show')}
-            </Button>
-          </div>
+          <h2 className="text-2xl font-bold text-foreground mb-1 flex items-center gap-2">
+            <User className="w-6 h-6 text-primary" />
+            {t('form.title')}
+          </h2>
           <p className="text-muted-foreground">
             {t('form.intro')}
           </p>
         </div>
 
         {/* Entreprise */}
-        <div className="mb-6" data-tour="company">
+        <div className="mb-6">
           <span className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
             <Building2 className="w-4 h-4 text-primary" />
             {t('form.company')} <span className="text-destructive">*</span>
@@ -167,12 +149,8 @@ export function RoleSelector({
                   : 'border-border bg-card hover:border-primary/50 hover:bg-primary/5'
               }`}
             >
-              <div className="h-14 w-full max-w-48 flex items-center justify-center">
-                <img
-                  src="/AIMM_assessment/logo-prodeval.png"
-                  alt="Company A"
-                  className="h-full w-full object-contain"
-                />
+              <div className="h-16 w-48 flex flex-col items-center justify-center">
+                <span className="text-lg font-bold text-foreground">Company A</span>
               </div>
               {userInfo.company === 'Company A' && (
                 <CheckCircle2 className="w-4 h-4 text-primary absolute top-2 right-2" />
@@ -193,12 +171,8 @@ export function RoleSelector({
                   : 'border-border bg-card hover:border-primary/50 hover:bg-primary/5'
               }`}
             >
-              <div className="h-14 w-full max-w-48 flex items-center justify-center">
-                <img
-                  src="/AIMM_assessment/logo-aventech.png"
-                  alt="Company B"
-                  className="h-full w-full object-contain"
-                />
+              <div className="h-16 w-48 flex flex-col items-center justify-center">
+                <span className="text-lg font-bold text-foreground">Company B</span>
               </div>
               {userInfo.company === 'Company B' && (
                 <CheckCircle2 className="w-4 h-4 text-primary absolute top-2 right-2" />
@@ -211,7 +185,7 @@ export function RoleSelector({
         </div>
 
         {/* Prénom & Nom */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6" data-tour="name">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           <div className="space-y-1">
             <Label htmlFor="firstName" className="text-sm font-semibold text-foreground">
               {t('form.firstName')} <span className="text-destructive">*</span>
@@ -252,14 +226,13 @@ export function RoleSelector({
         </div>
 
         {/* Poste / Fonction */}
-        <div className="space-y-1 mt-4" data-tour="job">
+        <div className="space-y-1 mt-4">
           <label htmlFor="jobTitle" className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Briefcase className="w-4 h-4 text-primary" />
             {t('form.jobTitle')} <span className="text-destructive">*</span>
           </label>
           <select
             id="jobTitle"
-            data-tour="job-select"
             value={selectedJobTitle}
             onChange={(e) => {
               const title = e.target.value;
@@ -293,7 +266,7 @@ export function RoleSelector({
 
           {/* Option : poste non trouvé */}
           {userInfo.company && (
-            <div className="mt-2" data-tour="job-custom">
+            <div className="mt-2">
               {!showCustomInput ? (
                 <button
                   type="button"
@@ -428,7 +401,6 @@ export function RoleSelector({
       )}
 
       <Button
-        data-tour="start"
         onClick={handleConfirm}
         className="w-full"
         size="lg"

@@ -30,7 +30,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { generatePDF } from '@/lib/pdfExport';
-import { COMPANY_NAMES, companyLabel } from '@/lib/utils';
+import { companyLabel } from '@/lib/utils';
 import { uploadJsonToDrive } from '@/lib/googleDrive';
 
 export default function Questionnaire() {
@@ -71,13 +71,6 @@ export default function Questionnaire() {
     setShowDimensionGlossary(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentDimensionIndex]);
-
-  // Couleurs du site selon l'entreprise : vert pour Company A (Prodeval), rouge clair pour Company B (Aventech)
-  useEffect(() => {
-    const root = document.documentElement;
-    if (userInfo.company) root.dataset.company = userInfo.company;
-    else delete root.dataset.company;
-  }, [userInfo.company]);
 
   // Reset sidebar on larger screens
   useEffect(() => {
@@ -201,8 +194,8 @@ export default function Questionnaire() {
     (a) => a.dimension === currentDimensionName
   ).length;
 
-  const partnerCompany = COMPANY_NAMES[userInfo.company === 'Company A' ? 'Company B' : 'Company A'];
-  const userCompany = userInfo.company ? COMPANY_NAMES[userInfo.company] : '';
+  const partnerCompany = userInfo.company === 'Company A' ? 'Company B' : 'Company A';
+  const userCompany = companyLabel(userInfo.company);
   const resolveQuestion = (text: string) =>
     text.replace(/\{PARTNER\}/g, partnerCompany).replace(/\{COMPANY\}/g, userCompany);
 
@@ -333,11 +326,11 @@ export default function Questionnaire() {
 
             {/* Dimension Definition Card */}
             {dimensionDefinition && (
-              <Card className="mb-6 p-5 bg-brand-50/60 border-brand-200">
-                <p className="text-xs font-semibold text-brand-800 uppercase tracking-wide mb-1">
+              <Card className="mb-6 p-5 bg-blue-50/60 border-blue-200">
+                <p className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">
                   {t('dimension.definition')}
                 </p>
-                <p className="text-sm text-brand-800">
+                <p className="text-sm text-blue-900">
                   {dimensionDefinition}
                 </p>
               </Card>
@@ -351,9 +344,9 @@ export default function Questionnaire() {
                 : undefined;
               const firstAnsweredOption = firstAnswer?.selectedOption;
               const isCultureDimension = currentDimensionName === 'Culture et valeurs Organisationnels';
-              const NO_SKIP_DIMENSIONS = ['Définition des processus métiers', 'Compétences', 'Engagement', 'Données de produits', 'Coûts / Finances'];
+              const NO_SKIP_DIMENSIONS = ['Définition des processus métiers', 'Compétences', 'Engagement'];
               const isSkipExemptDimension = NO_SKIP_DIMENSIONS.includes(currentDimensionName);
-              const HORS_PERIMETRE_SKIP_DIMS = ['Contrat de partenariat'];
+              const HORS_PERIMETRE_SKIP_DIMS = ['Contrat de partenariat', 'Données de produits'];
               const isHorsPerimetreSkipDimension = HORS_PERIMETRE_SKIP_DIMS.includes(currentDimensionName);
               const isFirstOptionSelected = firstAnsweredOption === 0;
               const isHorsPerimetreSelected = firstQuestion !== undefined && firstAnsweredOption === firstQuestion.options.length - 1;
@@ -429,26 +422,6 @@ export default function Questionnaire() {
                               removeAnswersForQuestions(remainingQuestions);
                             }
                           }
-
-                          // showIf : questions de la dimension qui dépendent de cette réponse
-                          currentDimensionQuestions
-                            .filter((q) => q.showIf?.indicator === question.indicator)
-                            .forEach((q) => {
-                              const allowed = q.showIf!.options;
-                              if (allowed.includes(optionIndex)) {
-                                // Condition remplie : on efface seulement une réponse remplie automatiquement
-                                const prev = getAnswer(q.dimension, q.indicator, q.question);
-                                const prevAllowed = getAnswer(question.dimension, question.indicator, question.question);
-                                if (prev && prevAllowed && !allowed.includes(prevAllowed.selectedOption)) {
-                                  removeAnswersForQuestions([q]);
-                                }
-                              } else {
-                                // Condition non remplie : « Hors de mon périmètre » suit, sinon première option
-                                const isHorsPerimetre = optionIndex === question.options.length - 1;
-                                const auto = isHorsPerimetre ? q.options.length - 1 : 0;
-                                answerQuestion(q.dimension, q.indicator, q.question, auto, q.options[auto]);
-                              }
-                            });
 
                           // skipNextIf logic
                           if (question.skipNextIf) {
@@ -539,7 +512,7 @@ export default function Questionnaire() {
                 <Button
                   onClick={handleSendByEmail}
                   disabled={isSending}
-                  className="w-full gap-2 bg-brand-800 hover:bg-brand-600 text-white"
+                  className="w-full gap-2 bg-blue-600 hover:bg-blue-700 text-white"
                   size="lg"
                 >
                   <Mail className="w-5 h-5" />

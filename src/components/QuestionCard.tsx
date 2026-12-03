@@ -60,7 +60,7 @@ export function QuestionCard({
     }
     if (isActive) {
       return (
-        <span className="inline-flex items-center gap-1.5 text-brand-800 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full text-xs font-semibold animate-pulse">
+        <span className="inline-flex items-center gap-1.5 text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full text-xs font-semibold animate-pulse">
           <Zap className="w-3.5 h-3.5" />
           {t('status.current')}
         </span>
@@ -82,7 +82,7 @@ export function QuestionCard({
         isLocked
           ? 'border border-slate-200 bg-slate-50/50 opacity-50 pointer-events-none select-none'
           : isActive
-            ? 'border-2 border-brand-400 shadow-lg shadow-brand-50/50 bg-gradient-to-br from-brand-50/60 to-white ring-1 ring-brand-200/50'
+            ? 'border-2 border-blue-400 shadow-lg shadow-blue-100/50 bg-gradient-to-br from-blue-50/60 to-white ring-1 ring-blue-200/50'
             : isAnswered
               ? 'border border-emerald-200 shadow-sm bg-gradient-to-br from-emerald-50/30 to-white'
               : 'border border-slate-200 shadow-sm bg-white hover:shadow-md hover:border-slate-300'
@@ -93,7 +93,7 @@ export function QuestionCard({
         className={cn(
           'absolute left-0 top-0 bottom-0 w-1 transition-colors duration-300',
           isActive
-            ? 'bg-brand-400'
+            ? 'bg-blue-400'
             : isAnswered
               ? 'bg-emerald-400'
               : 'bg-slate-200'
@@ -107,7 +107,7 @@ export function QuestionCard({
           <p
             className={cn(
               'text-xs font-semibold uppercase tracking-wider',
-              isActive ? 'text-brand-800' : 'text-primary/70'
+              isActive ? 'text-blue-600' : 'text-primary/70'
             )}
           >
             {indicator}
@@ -136,7 +136,7 @@ export function QuestionCard({
           <h3
             className={cn(
               'font-semibold mt-3 text-base leading-snug whitespace-pre-line',
-              isActive ? 'text-brand-800' : 'text-foreground'
+              isActive ? 'text-blue-900' : 'text-foreground'
             )}
           >
             {question}
@@ -166,7 +166,7 @@ export function QuestionCard({
                 isSelected
                   ? 'border-emerald-400 bg-emerald-50 shadow-sm'
                   : isActive
-                    ? 'border-brand-200 bg-brand-50/50 hover:border-brand-400 hover:bg-brand-50'
+                    ? 'border-blue-200 bg-blue-50/50 hover:border-blue-300 hover:bg-blue-50'
                     : 'border-slate-200 bg-slate-50/50 hover:border-slate-300 hover:bg-slate-50'
               )}
             >
@@ -185,7 +185,7 @@ export function QuestionCard({
                   isSelected
                     ? 'text-emerald-800 font-medium'
                     : isActive
-                      ? 'text-brand-800'
+                      ? 'text-blue-900'
                       : 'text-foreground/80 group-hover:text-foreground'
                 )}
               >

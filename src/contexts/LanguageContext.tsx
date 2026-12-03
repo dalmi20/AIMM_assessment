@@ -17,9 +17,9 @@ interface LanguageProviderProps {
 
 export function LanguageProvider({
   children,
-  defaultLanguage = "fr",
+  defaultLanguage = "en",
 }: LanguageProviderProps) {
-  // L'application s'ouvre toujours en français ; le choix de langue ne vaut que pour la session en cours
+  // L'application s'ouvre toujours en anglais ; le choix de langue ne vaut que pour la session en cours
   const [lang, setLang] = useState<Language>(defaultLanguage);
 
   useEffect(() => {
